@@ -1,0 +1,5 @@
+-r myoffice/erp/requirements.txt
+pywebview>=6,<7
+PyMuPDF>=1.28.2,<2
+packaging>=24
+pyinstaller>=6,<7

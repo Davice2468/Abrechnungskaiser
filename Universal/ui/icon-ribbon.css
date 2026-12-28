@@ -1,0 +1,95 @@
+/* Shared icon-first command ribbon. Visible text stays in tabs and contextual
+   controls; every icon command must retain title and an accessible name. */
+html[data-ribbon-presentation=icons] {
+  --universal-ribbon-height: 48px;
+  --universal-command-height: 40px;
+  --universal-command-width: 40px;
+  --universal-command-icon: 24px;
+  --universal-ribbon-padding: 4px;
+  --universal-group-gap: 0px;
+  --universal-group-padding: 5px;
+  --universal-action-gap: 2px;
+}
+
+html[data-ribbon-presentation=icons] :is(.universal-ribbon-body,.ribbon-body) {
+  height: 48px !important;
+  min-height: 48px !important;
+  padding-block: 4px !important;
+  align-items: center !important;
+}
+html[data-ribbon-presentation=icons] :is(.universal-ribbon-body,.ribbon-body)
+  :is(.universal-ribbon-group,.ribbon-group,.workspace-command-group) {
+  height: 40px !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  padding-inline: 5px !important;
+}
+html[data-ribbon-presentation=icons] :is(.universal-ribbon-body,.ribbon-body)
+  :is(.universal-ribbon-actions,.ribbon-actions,.workspace-command-buttons) {
+  height: 40px !important;
+  min-height: 40px !important;
+  align-items: center !important;
+  gap: 2px !important;
+}
+html[data-ribbon-presentation=icons] :is(.universal-ribbon-body,.ribbon-body)
+  :is(.universal-ribbon-command,.ribbon-command,.rb,.rb-large):not(.marker-grid-button) {
+  width: 40px !important;
+  min-width: 40px !important;
+  max-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  padding: 4px !important;
+  gap: 0 !important;
+  flex: 0 0 40px !important;
+}
+html[data-ribbon-presentation=icons] :is(.universal-ribbon-body,.ribbon-body)
+  :is(.rb-label,.rb-description,.command-description,.workspace-command-description,
+      .ribbon-group-label,.ribbon-caption,.universal-ribbon-caption,
+      .ribbon-command>b,.ribbon-command>small) {
+  display: none !important;
+}
+html[data-ribbon-presentation=icons] :is(.universal-ribbon-body,.ribbon-body)
+  :is(.universal-ribbon-command,.ribbon-command,.rb,.rb-large)
+  :is(i,.ribbon-icon,.ribbon-command-icon,svg) {
+  width: 24px !important;
+  height: 24px !important;
+  flex: 0 0 24px !important;
+}
+
+/* ScriptForge's view-size control is intentionally icon + range, never text. */
+html[data-app=scriptforge][data-ribbon-presentation=icons] .ribbon-control {
+  height: 40px;
+  min-width: 132px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+html[data-app=scriptforge][data-ribbon-presentation=icons] .ribbon-control svg {
+  width: 19px !important;
+  height: 19px !important;
+  color: var(--office-violet,var(--accent));
+}
+html[data-app=scriptforge][data-ribbon-presentation=icons] .ribbon-control input {
+  width: 96px;
+}
+html[data-app=scriptforge][data-ribbon-presentation=icons] .ribbon-project-info {
+  display: none !important;
+}
+
+/* Icon and text: the standard for new and revised ribbons. */
+html[data-ribbon-presentation=labels] :is(.universal-ribbon-body,.ribbon-body) {
+  height: 48px; min-height: 48px; padding-block: 4px; align-items: center;
+  overflow-x: auto; overflow-y: hidden;
+}
+html[data-ribbon-presentation=labels] :is(.universal-ribbon-command,.ribbon-command) {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; min-width: 40px;
+  padding: 0 8px; flex: none; white-space: nowrap;
+}
+html[data-ribbon-presentation=labels] :is(.universal-ribbon-command,.ribbon-command) svg {
+  width: 24px; height: 24px; flex: 0 0 24px;
+}
+html[data-ribbon-presentation=labels] :is(.ribbon-command>b,.rb-label) { display: inline; }
+html[data-ribbon-presentation=labels] :is(.ribbon-command>small,.ribbon-caption,.universal-ribbon-caption) { display: none; }

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Abrechnungskaiser</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="alternate icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <script>
+    (() => {
+      const mode = localStorage.getItem('myoffice.theme') || 'system';
+      const dark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='web_app.css', v=asset_version) }}">
+<link rel="stylesheet" href="{{ url_for('static',filename='signin.css',v=asset_version) }}">
+</head>
+<body class="is-signin">
+  <div id="app" class="app-shell office-shell">
+    <div class="office-tabstrip">
+      <div class="tabstrip-side tabstrip-brand" aria-label="Abrechnungskaiser">
+        <div class="brand-mark"><img src="{{ url_for('static', filename='favicon.svg') }}" alt=""></div>
+        <div class="brand-title">Abrechnungskaiser</div>
+      </div>
+      <nav id="nav" class="nav hidden" aria-label="Hauptbereiche">
+        <button data-tab="dashboard" class="active">Dashboard</button>
+        <button data-tab="companies">Unternehmen</button>
+        <button data-tab="products">Produkte</button>
+        <button data-tab="stock">Lager</button>
+        <button data-tab="purchases">Bestellungen</button>
+        <button data-tab="orders">Aufträge</button>
+        <button data-tab="deliveries">Lieferungen</button>
+        <button data-tab="invoices">Rechnungen</button>
+        <button data-tab="credits">Gutschriften</button>
+        <button data-tab="reminders">Mahnungen</button>
+        <button data-tab="archive">Archiv</button>
+        <button data-tab="printing">Export</button>
+        <button data-tab="settings" class="settings-tab">Einstellungen</button>
+      </nav>
+      <div class="tabstrip-side tabstrip-account">
+        <div id="sessionInfo" class="session-info">Nicht angemeldet</div>
+        <button id="logoutBtn" class="icon-button tabstrip-logout hidden" type="button" aria-label="Abmelden" title="Abmelden">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path fill-rule="evenodd" d="M10 15a1 1 0 0 0 1-1v-3h-1v3H2V2h8v3h1V2a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8z"/>
+            <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <main class="main office-main">
+      <section id="loginView" class="login-card signin-card">
+        <div class="signin-brand"><img src="{{ url_for('static',filename='favicon.svg') }}" alt=""><div><h1>Abrechnungskaiser</h1><p>Warenwirtschaft und Belege</p></div></div>
+        <form id="loginForm" class="form-grid login-form">
+          <label>Datenbank
+            <select id="loginDatabase" required>
+            {% for db in databases %}
+              <option value="{{ db.id }}">{{ db.name }}{% if db.is_main %} · Hauptdatenbank{% endif %}</option>
+            {% endfor %}
+          </select>
+          </label>
+          <label>Benutzername
+            <input id="loginUser" autocomplete="username" required>
+          </label>
+          <label id="loginDisplayNameLabel" class="hidden">Anzeigename
+            <input id="loginDisplayName" autocomplete="name">
+          </label>
+          <label>Passwort
+            <input id="loginPassword" type="password" autocomplete="current-password" required>
+          </label>
+          <button id="loginSubmitBtn" class="button primary" type="submit">Anmelden</button>
+        </form>
+        <div id="loginMessage" class="message"></div>
+      </section>
+
+      <section id="workspace" class="workspace hidden">
+        <header class="office-ribbon universal-ribbon-body">
+          <div class="ribbon-group ribbon-action-group">
+            <div id="ribbonCommands" class="ribbon-actions ribbon-command-list universal-ribbon-groups"></div>
+          </div>
+          <div class="ribbon-group universal-ribbon-group">
+            <div class="ribbon-actions">
+              <button id="refreshBtn" class="button ribbon-command universal-ribbon-command" type="button">
+                <span class="ribbon-command-icon">↻</span>
+                <span>Aktualisieren</span>
+              </button>
+            </div>
+            <small class="universal-ribbon-caption">Daten</small>
+          </div>
+          <div class="ribbon-group ribbon-search-group universal-ribbon-group">
+            <div class="ribbon-actions stretch">
+              <label class="ribbon-search-label" for="globalSearch" hidden>Suche</label>
+              <div class="ribbon-search-control">
+                <input id="globalSearch" class="search" placeholder="Aktuellen Tab durchsuchen">
+                <div id="searchNavigator" class="search-navigator" aria-label="Suchtreffer durchlaufen">
+                  <span id="searchResultCounter" class="search-result-counter" aria-live="polite">0 / 0</span>
+                  <button id="searchPrevious" class="search-navigation-button" type="button" title="Vorheriger Treffer" aria-label="Vorheriger Treffer" disabled>↑</button>
+                  <button id="searchNext" class="search-navigation-button" type="button" title="Nächster Treffer" aria-label="Nächster Treffer" disabled>↓</button>
+                </div>
+              </div>
+            </div>
+            <small class="universal-ribbon-caption">Suche</small>
+          </div>
+        </header>
+        <div id="toast" class="toast hidden"></div>
+        <div id="content" class="content"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Dialog</h2>
+        <button id="modalClose" class="icon-button" aria-label="Schließen">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='vendor/jszip.min.js', v=asset_version) }}"></script>
+  <script src="{{ url_for('static', filename='web_app.js', v=asset_version) }}"></script>
+</body>
+</html>

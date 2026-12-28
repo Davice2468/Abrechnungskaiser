@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERP Server · Anmeldung</title>
+  <script>document.documentElement.dataset.theme=(localStorage.getItem('myoffice.theme')||'system')==='dark'||((localStorage.getItem('myoffice.theme')||'system')==='system'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';</script>
+  <link rel="stylesheet" href="{{ url_for('static',filename='web_app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='signin.css') }}">
+</head>
+<body class="is-signin">
+  <main class="office-main">
+    <section class="login-card signin-card">
+      <div class="signin-brand"><img src="{{ url_for('static',filename='favicon.svg') }}" alt=""><div><h1>Abrechnungskaiser</h1><p>Warenwirtschaft und Belege</p></div></div>
+      {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+      <form method="post">
+        <label for="username">Benutzername</label><input id="username" name="username" autocomplete="username" autofocus>
+        <label for="password">Passwort</label><input id="password" name="password" type="password" autocomplete="current-password">
+        <button type="submit">Anmelden</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

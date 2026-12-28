@@ -1,0 +1,47 @@
+/*
+ * Verbindliche, programmuebergreifende UI-Tokens.
+ *
+ * Dark Mode follows DocuPy's blue-grey surface hierarchy. Applications map
+ * their local semantic variables to these names instead of copying colours.
+ * See Universal/docs/VERBINDLICHE-UI-VORGABEN.md.
+ */
+:root {
+  --universal-dark-bg: #1f2732;
+  --universal-dark-surface: #252e3b;
+  --universal-dark-surface-2: #2a3544;
+  --universal-dark-surface-3: #303d4e;
+  --universal-dark-hover: rgba(255,255,255,.043);
+  --universal-dark-press: rgba(255,255,255,.094);
+  --universal-dark-text: #f0f2f5;
+  --universal-dark-text-2: #cbd3dc;
+  --universal-dark-muted: #a9b2bc;
+  --universal-dark-border: #394149;
+  --universal-dark-border-strong: #536170;
+  --universal-dark-divider: #34404d;
+  --universal-dark-scroll: #56616c;
+  --universal-dark-accent: #49acff;
+  --universal-dark-accent-fg: #06131c;
+  --universal-dark-accent-soft: rgba(73,172,255,.14);
+  --universal-dark-error: #ff6d89;
+  --universal-dark-success: #32e6b0;
+  --universal-dark-warning: #ffac49;
+  --universal-dark-purple: #b28aff;
+  --universal-dark-shadow: 0 10px 30px rgba(4,9,16,.58),0 2px 6px rgba(4,9,16,.42);
+}
+
+html[data-theme=dark] {
+  color-scheme: dark;
+  --myoffice-bg: var(--universal-dark-bg);
+  --myoffice-surface: var(--universal-dark-surface);
+  --myoffice-surface-2: var(--universal-dark-surface-2);
+  --myoffice-surface-3: var(--universal-dark-surface-3);
+  --myoffice-text: var(--universal-dark-text);
+  --myoffice-text-2: var(--universal-dark-text-2);
+  --myoffice-muted: var(--universal-dark-muted);
+  --myoffice-border: var(--universal-dark-border);
+  --myoffice-border-strong: var(--universal-dark-border-strong);
+  --myoffice-divider: var(--universal-dark-divider);
+  --myoffice-hover: var(--universal-dark-hover);
+  --myoffice-press: var(--universal-dark-press);
+  --myoffice-blue: var(--universal-dark-accent);
+}

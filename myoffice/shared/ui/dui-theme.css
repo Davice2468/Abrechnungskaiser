@@ -1,0 +1,121 @@
+/* DUI application theme. Geometry remains owned by desktop.css.
+   Deliberate user theme: semantic command colors, 42px ERP fields and 60/40 editor.
+   Paper/PDF content is excluded from these application controls. */
+html.dui-root{
+ --dui-bg:#f3f4f6;--dui-surface:#ffffff;--dui-surface-2:#f8f9fb;--dui-surface-3:#eef0f3;
+ --dui-text:#20242c;--dui-text-2:#555e6d;--dui-muted:#667080;
+ --dui-border:#dce0e6;--dui-border-strong:#b8c0cb;--dui-divider:#e6e9ee;
+ --dui-hover:rgb(20 32 50 / 5%);--dui-press:rgb(20 32 50 / 9%);
+ --office-blue:#0e4ce8;--office-mint:#008060;--office-green:#087641;
+ --office-gold:#966000;--office-magenta:#c00987;--office-violet:#7024e6;--office-red:#cc1537;
+ --office-neutral:#565f6e;--office-command-tint:5%;
+ --dui-error:var(--office-red);--dui-success:var(--office-green);
+ --font:var(--dui-font);--hover:var(--dui-hover);--pressed:var(--dui-press);
+ --accent-text:var(--dui-accent-fg);--accent-pressed:var(--dui-accent-press);
+ --selected:var(--dui-accent-soft);--focus:var(--dui-accent-soft);
+}
+html.dui-root[data-theme=dark]{
+ --dui-bg:#212429;--dui-surface:#2b2f35;--dui-surface-2:#272b31;--dui-surface-3:#333840;
+ --dui-text:#e4e7ee;--dui-text-2:#c0c6d0;--dui-muted:#a6aeba;
+ --dui-border:#414750;--dui-border-strong:#626c7b;--dui-divider:#3a4049;
+ --dui-hover:rgb(235 242 255 / 7%);--dui-press:rgb(235 242 255 / 11%);
+ --office-blue:#638aff;--office-mint:#00edac;--office-green:#1ac46c;
+ --office-gold:#ffce2c;--office-magenta:#ff42cc;--office-violet:#b477ff;--office-red:#ff496b;
+ --office-neutral:#c4cad4;--office-command-tint:6%;
+}
+html.dui-root body{font-family:var(--dui-font);color:var(--dui-text);background:var(--dui-bg)}
+/* Explicit semantic roles are assigned by the shared component adapter. */
+[data-intent=blue]{--command-accent:var(--office-blue)}
+[data-intent=mint]{--command-accent:var(--office-mint)}
+[data-intent=green]{--command-accent:var(--office-green)}
+[data-intent=gold]{--command-accent:var(--office-gold)}
+[data-intent=magenta]{--command-accent:var(--office-magenta)}
+[data-intent=violet]{--command-accent:var(--office-violet)}
+[data-intent=danger]{--command-accent:var(--office-red)}
+[data-intent=neutral]{--command-accent:var(--office-neutral)}
+/* DUI ribbon: flat commands, stable outline, currentColor icons, no raised tiles. */
+html.dui-root .office-ribbon{background:var(--dui-surface);border-bottom:1px solid var(--dui-divider)}
+html.dui-root .ribbon-command.dui-ribbon-command{
+ border:1px solid transparent;border-radius:var(--dui-radius-command);
+ background:transparent;color:var(--command-accent,var(--office-neutral));box-shadow:none;
+ font-family:var(--dui-font);font-size:12px;line-height:15px;font-weight:600;
+ transition:background 100ms,border-color 100ms;
+}
+html.dui-root .ribbon-command.dui-ribbon-command[data-intent]:not([data-intent=neutral]):not(.office-ribbon *){
+ background:color-mix(in srgb,var(--command-accent) var(--office-command-tint),transparent);
+}
+html.dui-root .ribbon-command.dui-ribbon-command .ribbon-command-icon{color:inherit;font-weight:400}
+html.dui-root .ribbon-command.dui-ribbon-command:hover:not(:disabled):not(.office-ribbon *){
+ background:color-mix(in srgb,var(--command-accent) 13%,transparent);
+ border-color:color-mix(in srgb,var(--command-accent) 25%,transparent);color:var(--command-accent);
+}
+html.dui-root .ribbon-command.dui-ribbon-command:active:not(:disabled):not(.office-ribbon *){background:color-mix(in srgb,var(--command-accent) 20%,transparent)}
+html.dui-root .ribbon-command.dui-ribbon-command.primary:not(.office-ribbon *){background:color-mix(in srgb,var(--command-accent) 14%,transparent);border-color:color-mix(in srgb,var(--command-accent) 28%,transparent)}
+html.dui-root .workspace-save-more{border-color:color-mix(in srgb,var(--office-green) 28%,transparent);background:color-mix(in srgb,var(--office-green) 14%,transparent);color:var(--office-green)}
+html.dui-root .workspace-save-more:hover{background:color-mix(in srgb,var(--office-green) 22%,transparent)}
+html.dui-root .ribbon-command:disabled{opacity:.4;cursor:default}
+html.dui-root .ribbon-group{border-color:var(--dui-divider)}
+/* Standard component styling, independent of the surrounding dialog or card. */
+html.dui-root .dui-button:not(.ribbon-command){
+ border:1px solid var(--dui-border);border-radius:var(--dui-radius-sm);
+ background:var(--dui-surface);color:var(--dui-text);box-shadow:none;
+ font-family:var(--dui-font);font-weight:400;
+}
+html.dui-root .dui-button:not(.ribbon-command):hover:not(:disabled){background:var(--dui-surface-3);border-color:var(--dui-border-strong);color:var(--dui-text)}
+html.dui-root .dui-button[data-variant=primary]:not(.ribbon-command){background:var(--dui-accent);border-color:var(--dui-accent);color:var(--dui-accent-fg);font-weight:600}
+html.dui-root .dui-button[data-variant=primary][data-intent=green]{background:var(--office-green);border-color:var(--office-green);color:#fff}
+html.dui-root[data-theme=dark] .dui-button[data-variant=primary][data-intent=green]{color:#082117}
+html.dui-root .dui-button[data-variant=primary]:hover:not(:disabled){filter:brightness(1.08)}
+html.dui-root button[data-intent=danger]:not(.ribbon-command){color:var(--office-red);border-color:color-mix(in srgb,var(--office-red) 35%,var(--dui-border));background:color-mix(in srgb,var(--office-red) 6%,var(--dui-surface))}
+html.dui-root button[data-intent=danger]:not(.ribbon-command):hover:not(:disabled){color:var(--office-red);background:color-mix(in srgb,var(--office-red) 13%,var(--dui-surface));border-color:var(--office-red)}
+html.dui-root :is(.dui-input,.dui-select,.dui-textarea){
+ border:1px solid var(--dui-border);border-radius:var(--dui-radius-sm);
+ background-color:var(--dui-surface-2);color:var(--dui-text);font-family:var(--dui-font);box-shadow:none;
+}
+/* Existing ERP field profile, including position rows: 42px, not the library's compact 32px. */
+html.dui-root :is(.dui-input,.dui-select){height:42px;min-height:42px;font-size:15px;line-height:20px}
+html.dui-root :is(.dui-input,.dui-select,.dui-textarea):hover{border-color:var(--dui-border-strong)}
+html.dui-root :is(.dui-input,.dui-select,.dui-textarea):focus{border-color:var(--dui-accent)}
+html.dui-root :is(.dui-input,.dui-textarea)::placeholder{color:var(--dui-muted);opacity:1}
+html.dui-root .dui-select{appearance:none;padding-right:30px}
+html.dui-root :is(button,input,select,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--dui-accent);outline-offset:2px}
+html.dui-root .dui-checkbox{border-color:var(--dui-border-strong);border-radius:3px;background-color:transparent}
+html.dui-root .dui-checkbox:checked{background-color:var(--dui-accent);border-color:var(--dui-accent)}
+html.dui-root .workspace-tabs{background:var(--dui-surface-2);border-color:var(--dui-divider)}
+html.dui-root .workspace-tab{color:var(--dui-text-2)}
+html.dui-root .workspace-tab.active{background:var(--dui-surface);color:var(--dui-text);border-color:var(--dui-border);box-shadow:inset 0 3px var(--dui-accent)}
+html.dui-root .workspace-tab-favorite[aria-pressed=true]{color:var(--office-gold)}
+html.dui-root .workspace-area-tile{background:var(--dui-surface);border-color:var(--dui-border);border-radius:var(--dui-radius-card)}
+html.dui-root .workspace-area-tile:hover{background:var(--dui-surface-3);border-color:var(--dui-border-strong)}
+html.dui-root .workspace-area-symbol{color:var(--office-blue)}
+html.dui-root :is(.dropdown-menu,.context-menu,.table-column-popover,.search-results,.workspace-ribbon-menu,.record-context-menu){background:var(--dui-surface);border-color:var(--dui-border);color:var(--dui-text);border-radius:var(--dui-radius-card);box-shadow:var(--dui-shadow)}
+html.dui-root :is(.workspace-close-dialog,.desktop-settings,.workflow-dialog){background:var(--dui-surface);border-color:var(--dui-border);color:var(--dui-text);border-radius:var(--dui-radius-dialog)}
+html.dui-root .table-wrap{border-color:var(--dui-border);border-radius:var(--dui-radius-card)}
+html.dui-root :is(.card,.document-header-panel,.editor-section){box-shadow:none;border-color:var(--dui-border)}
+html.dui-root .search-navigator{background:var(--dui-surface-2);border-color:var(--dui-border)}
+html.dui-root .search-navigation-button{color:var(--office-neutral)}
+/* Apply the flat ribbon style as soon as the button is inserted. */
+html.dui-root .office-ribbon .ribbon-command,
+html.dui-root .office-ribbon .ribbon-command.primary,
+html.dui-root .office-ribbon .ribbon-command[data-intent]{background:transparent;border-color:transparent;color:var(--dui-text);transition:none}
+html.dui-root .office-ribbon .ribbon-command .ribbon-command-icon{color:var(--command-accent,var(--office-neutral))}
+html.dui-root .ribbon-command-icon .workspace-line-icon{fill:none;width:25px;height:25px}
+/* Slightly stronger glyphs; fixed icon boxes and command geometry stay unchanged. */
+html.dui-root .ribbon-command-icon svg[stroke]{stroke-width:1.65}
+html.dui-root .ribbon-command-icon svg:not([stroke]){stroke:currentColor;stroke-width:.15;paint-order:stroke fill}
+html.dui-root .office-ribbon .ribbon-command:hover:not(:disabled){background:var(--dui-hover);border-color:transparent;color:var(--dui-text)}
+html.dui-root .office-ribbon .ribbon-command:active:not(:disabled){background:var(--dui-press)}
+html.dui-root .workspace-save-more{background:transparent;border-color:transparent;color:var(--office-neutral)}
+html.dui-root .workspace-save-more:hover{background:var(--dui-hover)}
+.workspace-condensed-group{display:none}
+.ribbon-condensed .workspace-condensed-group{display:flex}
+.ribbon-condensed .workspace-secondary-group{display:none}
+@media(max-width:1080px){.workspace-tabs-app .workspace-command-group{padding-inline:7px}}
+/* Dense area ribbons keep every command reachable; never shrink a centered
+   command row until its first actions are outside the scrollable bounds. */
+.workspace-tabs-app .office-ribbon:not(.ribbon-editor):not(.ribbon-home)>.ribbon-action-group{flex:0 0 auto;min-width:max-content}
+.workspace-tabs-app .office-ribbon:not(.ribbon-editor):not(.ribbon-home){padding-inline:8px}
+.workspace-tabs-app .office-ribbon:not(.ribbon-editor):not(.ribbon-home)>.ribbon-group{padding-inline:8px}
+.workspace-tabs-app .office-ribbon:not(.ribbon-editor):not(.ribbon-home) #ribbonCommands{min-width:max-content;flex:none}
+.workspace-tabs-app .office-ribbon:not(.ribbon-editor):not(.ribbon-home) .workspace-command-group{padding-inline:8px}
+.workspace-tabs-app .office-ribbon:not(.ribbon-editor):not(.ribbon-home) #globalSearch{width:clamp(140px,12vw,180px)}

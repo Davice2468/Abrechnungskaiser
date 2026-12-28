@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Systemcheck - MeliCon ERP Server{% endblock %}
+{% block content %}
+<section class="headline">
+  <div>
+    <p class="eyebrow">Serverdiagnose</p>
+    <h1>Systemcheck</h1>
+    <p>Prueft Dateisystem, Server-Registry, Konfiguration, Datenbanken, Schema, Integritaet, Fremdschluessel, Datenkonsistenz und Backups.</p>
+  </div>
+  <a class="button" href="{{ url_for('system_check') }}">Erneut pruefen</a>
+</section>
+
+<section class="system-summary {{ report.status }}">
+  <article><span>Status</span><strong>{{ report.status|upper }}</strong></article>
+  <article><span>OK</span><strong>{{ report.summary.ok }}</strong></article>
+  <article><span>Warnungen</span><strong>{{ report.summary.warning }}</strong></article>
+  <article><span>Fehler</span><strong>{{ report.summary.error }}</strong></article>
+  <article><span>Geprueft</span><strong>{{ report.checked_at }}</strong></article>
+</section>
+
+<section class="panel full">
+  <h2>Pruefpunkte</h2>
+  <table class="check-table">
+    <thead><tr><th>Status</th><th>Kategorie</th><th>Pruefung</th><th>Datenbank</th><th>Details</th></tr></thead>
+    <tbody>
+    {% for item in report['items'] %}
+      <tr class="check-row {{ item.status }}">
+        <td><span class="check-badge {{ item.status }}">{{ item.status }}</span></td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.label }}</td>
+        <td>{{ item.database_id or '—' }}</td>
+        <td>{{ item.details }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="panel full">
+  <h2>Pfade</h2>
+  <dl class="path-list">
+    <dt>Daten</dt><dd><code>{{ report.paths.data_dir }}</code></dd>
+    <dt>Datenbanken</dt><dd><code>{{ report.paths.database_dir }}</code></dd>
+    <dt>Backups</dt><dd><code>{{ report.paths.backup_dir }}</code></dd>
+    <dt>Registry</dt><dd><code>{{ report.paths.registry }}</code></dd>
+  </dl>
+</section>
+{% endblock %}

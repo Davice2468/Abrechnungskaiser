@@ -1,0 +1,3978 @@
+:root{
+  --accent:#2f80ed;
+  --accent-hover:#246fd1;
+  --accent-pressed:#1b5fba;
+  --accent-rgb:47,128,237;
+  --accent-text:#ffffff;
+  --bg:#f5f6f8;
+  --panel:#ffffff;
+  --panel-alt:#f8f9fb;
+  --panel-alt-2:#f1f3f5;
+  --hover:#edf5ff;
+  --pressed:#deebff;
+  --selected:rgba(var(--accent-rgb),.12);
+  --text:#1f2933;
+  --text-strong:#101828;
+  --muted:#667085;
+  --icon:#344054;
+  --line:#d8dee6;
+  --line-soft:#edf0f3;
+  --danger:#b42318;
+  --warning:#b54708;
+  --field:#ffffff;
+  --focus:rgba(var(--accent-rgb),.16);
+  --radius:8px;
+  --radius-large:12px;
+  --font:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI Variable Text','Segoe UI Variable','Segoe UI','Noto Sans',Arial,sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+  font-size:15px;
+  font-weight:400;
+  line-height:1.4667;
+  background:var(--bg);
+  color:var(--text);
+  font-synthesis:none;
+  font-optical-sizing:auto;
+  font-kerning:normal;
+  text-rendering:auto;
+}
+.hidden{display:none!important}
+button,input,select,textarea{
+  font-family:var(--font);
+  font-synthesis:none;
+  font-optical-sizing:auto;
+  font-kerning:normal;
+}
+
+/* Flat Office shell */
+.app-shell.office-shell{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;
+  display:grid;place-items:center;
+  background:var(--accent);
+  color:var(--accent-text);
+  font-weight:800;font-size:17px;
+}
+.brand-mark.big{width:56px;height:56px;border-radius:14px;font-size:29px}
+.brand-copy{display:grid;line-height:1.12;min-width:0}
+.brand-title{font-size:17px;font-weight:700;color:var(--text-strong);white-space:nowrap}
+.brand-subtitle{font-size:13px;color:var(--muted);white-space:nowrap}
+.session-info{
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
+  max-width:260px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  line-height:1.2;
+  text-align:right;
+}
+.session-info b{display:block;color:var(--text-strong);font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.session-info span{display:block;overflow:hidden;text-overflow:ellipsis}
+.accent-picker{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:13px;
+  white-space:nowrap;
+}
+.accent-label{font-weight:600;color:var(--muted)}
+.accent-swatch{
+  width:22px;height:22px;border-radius:999px;
+  border:2px solid transparent;
+  background:var(--swatch,var(--accent));
+  cursor:pointer;
+  padding:0;
+}
+.accent-swatch:hover,.accent-swatch.active{border-color:var(--text-strong)}
+.accent-input{
+  width:30px;height:26px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:2px;
+  background:var(--panel);
+  cursor:pointer;
+}
+.office-tabstrip{
+  position:sticky;
+  top:0;
+  z-index:13;
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+  min-height:56px;
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  overflow-x:auto;
+}
+.tabstrip-side{
+  flex:1 1 220px;
+  min-width:180px;
+  max-width:300px;
+}
+.tabstrip-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 14px 0 18px;
+}
+.tabstrip-account{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  min-width:0;
+  padding:0 18px 0 14px;
+}
+.tabstrip-logout{
+  flex:0 0 auto;
+  width:36px;
+  height:36px;
+  color:var(--muted);
+}
+.tabstrip-logout svg{width:18px;height:18px;fill:currentColor}
+.tabstrip-logout:hover{color:var(--accent)}
+.nav{
+  display:flex;
+  align-items:flex-end;
+  gap:0;
+  padding:0 16px;
+  min-width:max-content;
+  margin:0 auto;
+}
+.nav button{
+  font:inherit;
+  font-size:15px;
+  color:var(--text);
+  background:transparent;
+  border:0;
+  border-bottom:3px solid transparent;
+  padding:14px 16px 11px;
+  margin:0;
+  cursor:pointer;
+  user-select:none;
+  min-height:56px;
+}
+.nav button:hover{background:var(--panel-alt);color:var(--accent)}
+.nav button.active{
+  color:var(--accent);
+  border-bottom-color:var(--accent);
+  font-weight:700;
+  background:var(--panel);
+}
+.nav button.settings-tab{margin-left:12px}
+.nav button.settings-tab.active,.nav button.settings-tab:hover{background:var(--panel-alt);color:var(--accent)}
+.office-main{min-width:0;flex:1;display:flex;flex-direction:column}
+.workspace{flex:1;display:flex;flex-direction:column;min-width:0}
+.office-ribbon{
+  position:sticky;
+  top:56px;
+  z-index:11;
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  gap:0;
+  min-height:110px;
+  padding:14px 20px;
+  background:var(--panel-alt);
+  border-bottom:1px solid var(--line);
+  overflow-x:auto;
+}
+.ribbon-page-info{
+  min-width:250px;
+  max-width:420px;
+  padding:2px 24px 0 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  flex:0 0 auto;
+}
+.ribbon-page-info h1{
+  margin:0;
+  font-size:28px;
+  line-height:1.1;
+  font-weight:600;
+  letter-spacing:-.02em;
+  color:var(--text-strong);
+}
+.ribbon-page-info p{display:none;margin:0;font-size:14px;color:var(--muted)}
+.ribbon-group{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:0;
+  padding:0 14px;
+  border-left:1px solid var(--line);
+  min-width:0;
+  width:max-content;
+  flex:0 0 auto;
+}
+.ribbon-actions{display:flex;align-items:stretch;justify-content:center;gap:10px;min-height:86px}
+.ribbon-actions.stretch{align-items:stretch;min-width:0}
+.ribbon-group-title{display:none}
+/* Ribbon ohne Überschriften: nur Befehle, Aktualisieren und Suche zentriert anzeigen. */
+.office-ribbon{justify-content:center;}
+.ribbon-page-info,.ribbon-group-title{display:none!important;}
+.office-ribbon > .ribbon-group:first-child{border-left:0;}
+.ribbon-action-group.hidden + .ribbon-group{border-left:0;}
+
+.ribbon-command{
+  width:auto;
+  min-width:132px;
+  max-width:none;
+  height:86px;
+  min-height:86px;
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:12px;
+  line-height:1.1;
+  text-align:center;
+  overflow:visible;
+}
+.ribbon-command-icon{font-size:32px;line-height:1;color:var(--accent);font-weight:700;display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em}
+.ribbon-command-icon.is-loading{color:var(--accent)}
+.ribbon-icon-spinner{
+  width:1em;
+  height:1em;
+  box-sizing:border-box;
+  border:.12em solid currentColor;
+  border-right-color:transparent;
+  border-radius:50%;
+  animation:melibill-spin .8s linear infinite;
+  display:inline-block;
+}
+.ribbon-action-button.is-loading{pointer-events:none}
+.ribbon-action-button.primary .ribbon-command-icon.is-loading,
+.ribbon-action-button.primary:hover .ribbon-command-icon.is-loading{color:currentColor}
+.ribbon-command.primary .ribbon-command-icon,
+.ribbon-command.primary:hover .ribbon-command-icon{color:currentColor}
+.ribbon-command > span:last-child{display:block;width:100%;font-size:12px;line-height:1.2;font-weight:700;max-width:none;white-space:nowrap;overflow:visible;text-overflow:clip;text-align:center}
+.ribbon-search-group{
+  flex:0 0 auto;
+  width:auto;
+  min-width:0;
+  margin-left:0;
+}
+.ribbon-search-group .ribbon-actions{align-items:center;min-height:84px}
+.ribbon-search-label{
+  font-size:13px;
+  color:var(--muted);
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  flex:0 0 auto;
+}
+.ribbon-search-control{display:flex;align-items:center;gap:7px;min-width:0}
+.search{
+  width:340px;
+  min-width:260px;
+  max-width:420px;
+  background:var(--field);
+  color:var(--text);
+  caret-color:var(--accent);
+  color-scheme:inherit;
+}
+.search-navigator{display:flex;align-items:center;gap:4px;min-height:40px;padding:3px 4px 3px 9px;border:1px solid var(--line);border-radius:7px;background:var(--field);white-space:nowrap}
+.search-result-counter{min-width:48px;color:var(--muted);font-size:12px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.search-navigation-button{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;border-radius:5px;background:transparent;color:var(--text);font-size:18px;line-height:1;cursor:pointer}
+.search-navigation-button:hover:not(:disabled){background:var(--hover);color:var(--accent)}
+.search-navigation-button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.search-navigation-button:disabled{opacity:.32;cursor:default}
+tbody tr.search-navigation-active>td{background:color-mix(in srgb,var(--accent) 17%,var(--panel))!important;box-shadow:inset 0 2px 0 var(--accent),inset 0 -2px 0 var(--accent)}
+tbody tr.search-navigation-active>td:first-child{box-shadow:inset 3px 0 0 var(--accent),inset 0 2px 0 var(--accent),inset 0 -2px 0 var(--accent)}
+.content{display:grid;gap:18px;padding:24px 30px 48px;min-width:0}
+
+/* Login */
+.login-card{
+  width:min(680px,calc(100vw - 44px));
+  margin:8vh auto;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-large);
+  padding:36px;
+}
+.login-brandline{display:flex;gap:18px;align-items:center;margin-bottom:24px}
+.login-card h1{margin:0 0 7px;font-size:31px;font-weight:700;color:var(--text-strong)}
+.login-card p{margin:0;font-size:15px}
+.login-form{margin-top:22px}
+
+/* General controls */
+.muted{color:var(--muted)}
+.form-grid{display:grid;gap:16px}
+/* align-content:start verhindert, dass die Zeilen eines Labels die ueberschussige Hoehe aufteilen. Sonst sitzt das Eingabefeld je nach Laenge des Hinweises unterschiedlich hoch und die Felder einer Zeile stehen nicht auf einer Linie. */
+label{display:grid;gap:7px;align-content:start;font-weight:600;font-size:14px;line-height:20px;color:var(--text-strong)}
+input,select,textarea,.search{
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:10px 12px;
+  background:var(--field);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:15px;
+  font-weight:400;
+  line-height:20px;
+  outline:none;
+  min-height:40px;
+}
+input:focus,select:focus,textarea:focus,.search:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--focus);
+  background:var(--panel);
+}
+/* Deutsche Datumseingabe: Overlay ueber input[type=date] (TT.MM.JJJJ + Kalender-Button) */
+.de-date-wrap{position:relative;display:inline-flex;align-items:center;width:100%;}
+.de-date-text{width:100%;padding-right:40px;}
+.de-date-text.invalid{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.15);}
+.de-date-picker{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:15px;line-height:1;color:var(--text);opacity:.8;padding:0;}
+.de-date-picker:hover{opacity:1;background:var(--hover);}
+.de-date-picker:disabled{opacity:.35;cursor:default;}
+.de-date-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;opacity:0!important;pointer-events:none;}
+html[data-theme="dark"] .de-date-text.invalid{border-color:#e07b6d;box-shadow:0 0 0 3px rgba(224,123,109,.2);}
+html[data-theme="dark"] .de-date-picker{color:#c7d0dc;}
+select{
+  appearance:none;
+  background-color:var(--field);
+  background-image:linear-gradient(45deg,transparent 50%,var(--icon) 50%),linear-gradient(135deg,var(--icon) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 52%,calc(100% - 12px) 52%;
+  background-size:6px 6px,6px 6px;
+  background-repeat:no-repeat;
+  padding-right:38px;
+}
+input[data-auto-number-input]{
+  width:100%;
+  min-width:0;
+}
+input[data-auto-number-input]::placeholder{
+  color:var(--muted);
+  opacity:1;
+}
+textarea{min-height:98px;resize:vertical}
+.check{display:flex;align-items:center;gap:10px;font-weight:700}
+input[type="checkbox"],input[type="radio"],.check input[type="checkbox"],.check input[type="radio"]{width:18px!important;min-width:18px!important;max-width:18px;height:18px!important;min-height:18px!important;max-height:18px;flex:0 0 18px!important;padding:0!important;margin:0;vertical-align:middle;accent-color:var(--accent);cursor:pointer}
+.button{
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:7px;
+  padding:10px 14px;
+  min-height:40px;
+  font-family:var(--font);
+  font-size:15px;
+  line-height:20px;
+  font-weight:600;
+  cursor:pointer;
+  color:var(--text);
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.button:hover{background:var(--hover);border-color:var(--accent);color:var(--accent)}
+.button:active{background:var(--pressed)}
+.button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--accent-text)}
+.button.danger{background:var(--panel);color:var(--danger);border-color:rgba(180,35,24,.32)}
+.button.subtle{background:var(--panel-alt);color:var(--text);border-color:var(--line);min-height:34px;padding:7px 12px}
+.button.subtle:hover{background:var(--hover);color:var(--accent);border-color:var(--accent)}
+.icon-button{border:0;background:transparent;color:inherit;font-size:28px;line-height:1;cursor:pointer;border-radius:7px;width:38px;height:38px;display:grid;place-items:center}
+.icon-button:hover{background:rgba(var(--accent-rgb),.10);color:var(--accent)}
+
+/* Page surfaces */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card,.table-wrap,.settings-nav,.info-box{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+.card{padding:20px}
+.card h3{margin:0 0 12px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.metric{font-size:34px;font-weight:700;word-break:break-word;color:var(--text-strong);line-height:1.1}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.toolbar .left,.toolbar .right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.table-wrap{overflow:auto;background:var(--panel)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+th,td{padding:13px 15px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+th{
+  position:sticky;top:0;z-index:1;
+  background:var(--panel-alt);
+  font-size:13px;
+  color:var(--text-strong);
+  text-transform:none;
+  letter-spacing:0;
+  cursor:pointer;
+  user-select:none;
+  font-weight:700;
+  border-bottom:1px solid var(--line);
+}
+tr:hover td{background:var(--hover)}
+tr.selected td{background:var(--selected)}
+/* Statuskapsel: feste Hoehe, damit alle Ovale gleich dick wirken. Nur die
+   Laenge folgt dem Text; ein zu langer Text wird abgeschnitten statt das
+   Oval zu strecken. Die Beschriftung sitzt mittig - auch bei
+   data-fit-small, wenn die Schrift kleiner werden musste. */
+.status{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:26px;max-width:100%;border-radius:999px;padding:0 11px;background:rgba(var(--accent-rgb),.12);color:var(--accent);font-weight:800;font-size:13px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.status.warn{background:#fff4d8;color:#9a6700}.status.error{background:#fff0f0;color:var(--danger)}
+/* Contract cockpit: summary stats, lifetime badges and availability cells. */
+.contract-cockpit-summary{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cockpit-stat{background:var(--panel-alt,#f2f4f6);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:96px;text-align:center}
+.cockpit-stat b{display:block;font-size:20px;color:var(--text-strong)}
+.cockpit-stat span{font-size:12px;color:var(--muted)}
+.lifetime-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.lifetime-badge.ok{background:rgba(22,131,79,.12);color:var(--accent-dark,#0d6a3e)}
+.lifetime-badge.soon{background:#fff4d8;color:#9a6700}
+.lifetime-badge.expired{background:#fff0f0;color:var(--danger)}
+.lifetime-badge.none{background:var(--panel-alt,#f2f4f6);color:var(--muted)}
+.contract-available.zero{color:var(--muted)}
+/* Steuerbefreiungs-Badge in Beleglisten (Status-Spalte) */
+.status.tax-exempt-badge{margin-left:4px;background:#e8eaf0;color:#475069}
+.status.tax-exempt-badge:hover{cursor:help}
+.message,.toast{margin-top:12px;color:var(--danger);font-weight:700}.toast{position:fixed;right:24px;bottom:24px;background:var(--panel);border:1px solid var(--line);padding:15px 18px;border-radius:10px;z-index:20;color:var(--text)}
+.empty{padding:26px;color:var(--muted);text-align:center}.loading{opacity:.72}.small-note{font-size:13px;line-height:1.45;opacity:.78}
+
+/* Modal/dialogs */
+.modal{position:fixed;inset:0;background:rgba(16,24,40,.38);display:grid;place-items:center;padding:24px;z-index:30}.modal-card{width:min(1280px,96vw);max-height:92vh;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}.modal-header{background:var(--panel);color:var(--text-strong);border-bottom:1px solid var(--line);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex:0 0 auto}.modal-header h2{margin:0;font-size:21px;font-weight:700;color:var(--text-strong)}.modal-body{overflow:auto;padding:22px}.modal-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:20px}.wide-modal{width:min(1520px,98vw)}
+.modal-card.maximized-modal{width:calc(100vw - 28px);height:calc(100vh - 28px);max-height:calc(100vh - 28px);border-radius:10px}.modal-card.maximized-modal .modal-body{flex:1 1 auto;min-height:0;overflow:auto;padding:18px;background:#eef1f4}.modal-card.document-modal .document-shell{max-width:1080px;margin:0 auto}.modal-card.document-modal .modal-header{box-shadow:0 1px 0 rgba(16,24,40,.04)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+
+/* Document editor */
+.document-shell{background:#eef1f4;padding:20px;border-radius:var(--radius-large);border:1px solid var(--line);max-width:1080px;margin:0 auto}.paper{background:white;color:#111827;border-radius:8px;border:1px solid #d5dce3;padding:26px;min-height:760px;display:grid;gap:16px}.paper *{color:inherit}.paper input,.paper select,.paper textarea{background:#fff;color:#111827;border-color:#cbd5df}.paper input:focus,.paper select:focus,.paper textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus)}.paper input[disabled]{background:#f3f5f4;color:#475467}.paper-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(410px,430px);gap:24px;align-items:start}.paper-header>div{display:grid;gap:8px}.paper-header label{margin:0}.paper h3{margin:0 0 7px}.document-title{font-size:31px;font-weight:800;text-align:right;line-height:1.05;margin-bottom:2px}.line{height:1px;background:#d8ded9}.items-editor{display:grid;gap:11px}.item-row{display:grid;gap:8px;align-items:start}.item-row input,.item-row select{width:100%;min-width:0}.item-row input[name=description]{min-width:0}.item-row select{min-width:0}.item-row .item-quantity,.item-row .item-price{text-align:right}.item-row .removeItem{min-width:44px;padding-left:0;padding-right:0}.item-unit option,.item-tax option{font-size:15px}.totals{margin-left:auto;width:min(360px,100%);display:grid;gap:8px}.totals div{display:flex;justify-content:space-between;gap:22px}.print-only{display:none}
+
+/* Settings */
+.settings-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:10px;background:var(--panel)}.settings-nav button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:7px;padding:10px 12px;font-weight:700;cursor:pointer;font-size:14px}.settings-nav button:hover{border-color:var(--accent);background:var(--hover);color:var(--accent)}.settings-nav button.active{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}.settings-nav button.settings-nav-launch{background:var(--accent);border-color:var(--accent);color:var(--accent-text);margin-left:14px}.settings-nav button.settings-nav-launch:hover{background:var(--accent);color:var(--accent-text);filter:brightness(1.08)}.settings-content{display:grid;gap:18px}.info-box{display:grid;gap:7px;background:var(--panel-alt);padding:16px}.info-box code{font-weight:800;color:var(--accent)}
+.choice-field{display:grid;gap:7px;min-width:0}
+.choice-field-label{font-size:14px;font-weight:600;line-height:20px;color:var(--text-strong)}
+.color-grid{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.accent-settings-grid{align-items:stretch}.color-choice{min-width:138px;height:42px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:0 12px;font-weight:700;color:var(--text);white-space:nowrap}.color-choice::before{content:"";width:20px;height:20px;border-radius:999px;background:var(--swatch,var(--accent));border:1px solid rgba(0,0,0,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}.color-choice:hover{border-color:var(--accent);background:var(--hover);color:var(--text-strong)}.color-choice.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus);color:var(--text-strong)}.custom-color-choice{height:42px;min-width:178px;border:1px solid var(--line);border-radius:8px;background:var(--panel);display:inline-flex;align-items:center;gap:9px;padding:0 12px;font-weight:700;color:var(--text);cursor:pointer;position:relative;white-space:nowrap}.custom-color-choice:hover,.custom-color-choice:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus)}.custom-color-preview{width:20px;height:20px;border-radius:5px;background:var(--accent);border:1px solid rgba(0,0,0,.16)}.custom-color-choice input[type="color"]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+
+@media(max-width:980px){
+  .tabstrip-side{min-width:150px}.session-info span{display:none}.accent-label{display:none}
+  .office-ribbon{flex-direction:column;align-items:center;min-height:auto;gap:10px}.ribbon-page-info{max-width:none;padding:0;align-items:center;text-align:center}.ribbon-group{width:100%;align-items:center;border-left:0;border-top:1px solid var(--line);padding:10px 0 0}.ribbon-search-group{margin-left:0}.ribbon-actions.stretch{min-width:0}.ribbon-search-control{width:100%}.search{width:100%;max-width:none;min-width:0}
+  .content{padding:20px}.grid-2,.grid-3,.grid-4,.paper-header{grid-template-columns:1fr}.document-title{text-align:left}
+}
+@media(max-width:720px){
+  .brand-title{font-size:15px}.tabstrip-side{min-width:132px}.tabstrip-brand{padding-left:12px}.tabstrip-account{padding-right:12px}.session-info{display:none}.office-tabstrip{align-items:stretch}.nav{padding-left:8px}.nav button{padding:12px 10px 9px;font-size:14px}.login-card{padding:26px;margin:5vh auto}.login-brandline{align-items:flex-start}.content{padding:16px}.modal{padding:10px}.modal-card{width:98vw;max-height:96vh}.paper{padding:22px}.accent-picker{display:none}
+}
+@media print{body{background:white}.office-tabstrip,.office-ribbon,.modal-header,.modal-actions,.no-print{display:none!important}.workspace{display:block}.content{padding:0}.modal{position:static;background:white;padding:0}.modal-card{width:100%;max-height:none;border:0}.modal-body{padding:0}.document-shell{background:white;padding:0;border:0}.paper{border:0;border-radius:0;min-height:auto}}
+
+/* Ribbon commands: tab-specific actions live only in the ribbon */
+.ribbon-action-group{
+  min-width:0;
+  max-width:none;
+  width:max-content;
+}
+.ribbon-command-list{
+  flex-wrap:nowrap;
+  align-content:center;
+  align-items:center;
+  min-height:86px;
+  max-width:none;
+  width:max-content;
+}
+.ribbon-action-button{
+  width:auto;
+  min-width:132px;
+  max-width:none;
+}
+.ribbon-action-button.wide{
+  width:auto;
+  min-width:168px;
+  max-width:none;
+}
+.ribbon-action-button.primary{
+  color:var(--accent-text);
+}
+.ribbon-action-button:not(.primary):hover .ribbon-command-icon{
+  color:currentColor;
+}
+.ribbon-action-button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  background:var(--panel-alt);
+  border-color:var(--line);
+  color:var(--muted);
+}
+.ribbon-action-button:disabled .ribbon-command-icon{
+  color:var(--muted);
+}
+.ribbon-placeholder{
+  display:flex;
+  align-items:center;
+  min-height:64px;
+  padding:0 8px;
+  color:var(--muted);
+  font-size:13px;
+  white-space:nowrap;
+}
+.info-strip{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:var(--radius);
+  padding:13px 16px;
+  color:var(--muted);
+  font-weight:600;
+}
+@media(max-width:980px){
+  .ribbon-action-group{min-width:0;max-width:none;width:max-content}
+  .ribbon-command-list{max-width:none;flex-wrap:nowrap;width:max-content}
+  .ribbon-action-button{width:auto;min-width:132px;max-width:none}
+  .ribbon-action-button.wide{width:auto;min-width:168px;max-width:none}
+}
+
+
+/* Ribbon fit fix: buttons grow with their label instead of clipping text. */
+.ribbon-command,
+.ribbon-action-button{
+  white-space:nowrap;
+}
+.ribbon-command .ribbon-command-icon{
+  flex:0 0 auto;
+  text-align:center;
+}
+
+/* Settings editor helpers */
+.permission-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:8px 16px;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel-alt);
+}
+.permission-grid .check{
+  margin:0;
+  font-size:13px;
+  font-weight:600;
+}
+.settings-general-form{gap:18px}
+.settings-general-card{display:grid;gap:16px}
+.settings-general-card .section-title-row{margin-bottom:2px}
+.settings-general-card .section-title-row p{margin:4px 0 0}
+.settings-archive-grid{align-items:end}
+.settings-check{min-height:44px;align-self:end}
+.field-hint{display:block;margin-top:5px;color:var(--muted);font-size:13px;font-weight:400}
+.settings-general-actions{display:flex;justify-content:flex-end}
+
+
+/* Document editor polish: compact preview, clearer header and no clipped position controls. */
+.modal-card.document-modal .document-shell{
+  max-width:1000px;
+  margin:0 auto;
+}
+.document-shell{
+  max-width:1000px;
+}
+.paper{
+  padding:24px;
+  gap:14px;
+}
+.paper-header{
+  grid-template-columns:minmax(0,1fr) minmax(330px,390px);
+  gap:24px;
+  align-items:start;
+}
+.document-recipient,
+.document-meta{
+  display:grid;
+  gap:8px;
+  min-width:0;
+}
+.document-title{
+  font-size:29px;
+  line-height:1.1;
+  margin:0 0 6px;
+  text-align:right;
+  white-space:nowrap;
+}
+.doc-meta-grid{
+  gap:12px;
+}
+.item-row{
+  grid-template-columns:minmax(118px,1fr) minmax(230px,2.1fr) 68px 116px 92px 104px 42px;
+  gap:8px;
+  align-items:start;
+}
+.item-row input,
+.item-row select{
+  min-height:44px;
+}
+.item-unit,
+.item-tax{
+  text-overflow:ellipsis;
+}
+.esc-close-confirm{
+  position:absolute;
+  right:22px;
+  bottom:22px;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  max-width:min(520px,calc(100% - 44px));
+  padding:14px 16px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:10px;
+  box-shadow:0 16px 36px rgba(16,24,40,.18);
+}
+.esc-close-confirm b{
+  display:block;
+  color:var(--text-strong);
+  margin-bottom:3px;
+}
+.esc-close-confirm span{
+  color:var(--muted);
+  font-size:13px;
+}
+.esc-close-actions{
+  display:flex;
+  gap:8px;
+  flex:0 0 auto;
+}
+@media(max-width:1100px){
+  .paper-header{grid-template-columns:1fr;}
+  .document-title{text-align:left;}
+}
+
+
+/* Document editor layout fit: slightly wider paper, balanced header, no clipped selects. */
+.modal-card.document-modal .document-shell,
+.document-shell{
+  max-width:1120px;
+}
+.modal-card.document-modal .modal-body{
+  padding:18px 22px 24px;
+}
+.paper{
+  padding:26px 30px;
+  gap:15px;
+}
+.paper-header{
+  grid-template-columns:minmax(0,1fr) minmax(480px,520px);
+  gap:28px;
+  align-items:start;
+}
+.document-recipient label,
+.document-meta label{
+  min-width:0;
+}
+.document-recipient select,
+.document-recipient input,
+.document-meta input,
+.document-meta select{
+  width:100%;
+  min-width:0;
+}
+.document-title{
+  font-size:30px;
+  line-height:1.08;
+  margin:0 0 4px;
+}
+.paper .doc-meta-grid{
+  display:grid;
+  grid-template-columns:minmax(260px,1fr) minmax(180px,210px);
+  gap:10px 12px;
+  align-items:end;
+}
+.paper .doc-meta-grid input{
+  height:45px;
+  padding-left:13px;
+  padding-right:13px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.items-editor{
+  gap:10px;
+}
+.item-row{
+  grid-template-columns:minmax(170px,.95fr) minmax(320px,2.15fr) 76px minmax(112px,128px) 112px minmax(122px,140px) 44px;
+  gap:9px;
+  align-items:start;
+}
+.item-row input,
+.item-row select{
+  height:44px;
+  min-height:44px;
+  padding-left:12px;
+  padding-right:12px;
+}
+.item-product,
+.item-unit,
+.item-tax{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+/* Steuerbefreiungs-Hinweis auf Beleg (PDF-Vorschau/Druck) */
+.paper .preview-tax-exempt-note,.document-pdf-preview-paper .preview-tax-exempt-note,.preview-tax-exempt-note{font-size:12px;color:#5b6472;font-style:italic;border-top:1px solid var(--line);padding-top:6px;margin-top:-2px;width:min(360px,100%);margin-left:auto;text-align:right}
+
+/* Auftrags-/Belegpositions-Detailpanel (AB-Uebersicht, Archiv, Ewigkeitsarchiv) */
+.order-detail-panel{display:grid;gap:8px;margin-top:10px;padding:12px;background:var(--panel-alt);border:1px solid var(--line);border-radius:8px}
+.order-detail-panel[hidden]{display:none!important}
+.order-detail-panel .table-wrap{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.contract-tree-list{display:grid;gap:12px}.contract-tree{margin-top:0}.contract-tree>summary{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(200px,1.5fr) auto;gap:16px;align-items:center;cursor:pointer}.contract-tree-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.contract-tree-order{display:grid;grid-template-columns:minmax(220px,1fr) minmax(130px,.5fr) minmax(90px,.3fr);gap:10px;align-items:start;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:7px}.contract-tree-link{justify-content:flex-start;text-align:left}.contract-tree-documents{grid-column:1/-1;display:grid;gap:6px;padding-left:26px}.contract-tree-legacy{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:1px dashed var(--line)}@media(max-width:900px){.contract-tree>summary,.contract-tree-order{grid-template-columns:1fr}.contract-tree-documents{grid-column:1;padding-left:12px}.contract-tree-actions{justify-content:flex-start}}
+.order-detail-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+
+/* Row-remove (X) buttons: consistent circular icon button in light and dark mode */
+.item-row .removeItem,
+.order-item-row .removeOrderItem{
+  height:44px;
+  min-height:44px;
+  width:44px;
+  min-width:44px;
+  padding:0;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:700;
+  line-height:1;
+  background:var(--danger-soft,rgba(180,35,24,.08));
+  border:1px solid var(--danger-border,rgba(180,35,24,.28));
+  color:var(--danger);
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.item-row .removeItem:hover:not([disabled]),
+.order-item-row .removeOrderItem:hover:not([disabled]){
+  background:rgba(180,35,24,.16);
+  border-color:var(--danger);
+  color:var(--danger);
+}
+.item-row .removeItem[disabled],
+.order-item-row .removeOrderItem[disabled]{
+  opacity:.45;
+  cursor:not-allowed;
+  background:var(--panel-alt);
+  border-color:var(--line);
+  color:var(--muted);
+}
+[data-theme="dark"] .item-row .removeItem,
+[data-theme="dark"] .order-item-row .removeOrderItem{
+  background:rgba(249,112,102,.10);
+  border-color:rgba(249,112,102,.38);
+  color:var(--danger);
+}
+[data-theme="dark"] .item-row .removeItem:hover:not([disabled]),
+[data-theme="dark"] .order-item-row .removeOrderItem:hover:not([disabled]){
+  background:rgba(249,112,102,.22);
+  border-color:var(--danger);
+}
+[data-theme="dark"] .item-row .removeItem[disabled],
+[data-theme="dark"] .order-item-row .removeOrderItem[disabled]{
+  background:var(--panel-alt);
+  border-color:var(--line);
+  color:var(--muted);
+}
+@media(max-width:1180px){
+  .paper-header{grid-template-columns:1fr;}
+  .document-title{text-align:left;}
+  .paper .doc-meta-grid{grid-template-columns:repeat(2,minmax(210px,1fr));}
+}
+
+/* Document editor spacing and field proportion pass. */
+.modal-card.document-modal .document-shell,
+.document-shell{
+  max-width:1180px;
+}
+/* Bestell-Editor: Beleg-Struktur (Vorschau/Druck) wie bei Rechnungen, aber
+   der Inhalt nutzt die volle Fensterbreite statt der zentrierten Breite. */
+.purchase-editor.document-shell{
+  max-width:none;
+}
+/* Volle Breite erzwingen: neben max-width auch die auto-Raender der Beleg-
+   Oberflaeche aufheben, sonst schrumpft das Papier auf fit-content und
+   zentriert sich (bei schmalen Inhalten wie dem Wareneingang sichtbar). */
+.purchase-editor.document-shell .document-form-surface,
+.purchase-editor.document-shell>.paper{
+  max-width:none;
+  margin-left:0;
+  margin-right:0;
+}
+/* Wareneingang + Bestellvorschlag: gleiches Beleg-Design, ohne fixe Papier-Mindesthöhe. */
+.purchase-editor.document-shell>.paper{min-height:auto}
+.paper{
+  padding:28px 32px;
+  gap:17px;
+}
+.paper-header{
+  grid-template-columns:minmax(0,1fr) minmax(520px,560px);
+  gap:32px;
+}
+.document-title{
+  font-size:30px;
+  margin-bottom:8px;
+}
+.paper .doc-meta-grid{
+  grid-template-columns:minmax(240px,1.55fr) minmax(160px,1fr);
+  gap:12px 14px;
+}
+.paper .doc-meta-grid .doc-number-field input{
+  min-width:0;
+}
+.items-editor{
+  gap:12px;
+}
+/* Das Raster der Positionszeilen steht weiter unten - an genau einer Stelle.
+   Es stand hier frueher ein zweites Mal und wurde von jenem ueberschrieben. */
+#documentItems{
+  display:grid;
+  gap:10px;
+}
+.item-row{
+  align-items:center;
+}
+.item-row-head{
+  display:grid;
+  align-items:end;
+  color:#5f6b7a;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.02em;
+  padding:0 2px 2px;
+}
+.item-row input,
+.item-row select{
+  height:44px;
+  min-height:44px;
+}
+.item-row .item-quantity,
+.item-row .item-price{
+  text-align:right;
+}
+.item-row .item-tax,
+.item-row .item-unit{
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+/* Gesamtpreis der Position inklusive Steuer: nur Anzeige. Sie sieht wie
+   ein Feld aus, laesst sich aber nicht beschreiben - der Betrag entsteht
+   aus Menge, Einzelpreis und Steuersatz. */
+.item-row .item-line-gross-field{
+  min-width:0;
+}
+.item-row output.item-line-gross{
+  display:block;
+  width:100%;
+  height:44px;
+  min-height:44px;
+  box-sizing:border-box;
+  padding:10px 11px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--panel-alt);
+  color:var(--text);
+  font:inherit;
+  text-align:right;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.add-position-button{
+  width:100%;
+  min-height:44px;
+}
+.document-discount-grid{
+  display:grid;
+  grid-template-columns:150px 150px 180px;
+  gap:12px;
+  align-items:end;
+}
+.document-discount-grid input{
+  height:42px;
+}
+.inline-progress{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:10px;
+  background:var(--panel-alt);
+  color:var(--muted);
+  font-weight:700;
+}
+.spinner{
+  width:18px;
+  height:18px;
+  border:3px solid var(--line);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  animation:melibill-spin .8s linear infinite;
+  flex:0 0 auto;
+}
+@keyframes melibill-spin{to{transform:rotate(360deg)}}
+@media(max-width:1280px){
+  .paper-header{grid-template-columns:1fr;}
+  .document-title{text-align:left;}
+  .paper .doc-meta-grid{grid-template-columns:minmax(240px,1fr) minmax(180px,220px);}
+}
+@media(max-width:980px){
+  .item-row,.item-row-head{grid-template-columns:1fr;}
+  .item-row-head{display:none;}
+  /* einspaltig gibt es keine Spalten der Kopfzeile mehr, auf die die
+     Rabattposition ihre Felder legen koennte. */
+  .item-row.is-discount .item-product,
+  .item-row.is-discount .item-description,
+  .item-row.is-discount .item-price-field,
+  .item-row.is-discount .removeItem{
+    grid-column:auto;
+  }
+  .document-discount-grid{grid-template-columns:1fr;}
+}
+.inline-progress[hidden]{display:none!important}
+
+/* Document editor: content-sized position fields and clearer spacing. */
+.items-editor{
+  gap:14px;
+}
+#documentItems{
+  gap:14px;
+}
+/* Kopf und Zeile teilen dasselbe Raster, sonst stehen die Ueberschriften
+   ueber den falschen Feldern. Die Positionspalte ist fest: sie muss nur
+   "MAT-001 · Material Metall" tragen und darf nicht mitwachsen, waehrend die
+   eigentliche Breite an die Beschreibung geht. */
+/* Nur die Beschreibung ist geschrumpft, damit die neue Spalte 'Gesamt'
+   Platz hat. Menge (88) und Einheit (116) sind gewachsen; Position,
+   Einzelpreis, Steuer und der Entfernen-Knopf bleiben unveraendert. */
+.item-row,
+.item-row-head{
+  grid-template-columns:228px minmax(180px,1fr) 88px 116px 104px 68px 112px 44px;
+  column-gap:10px;
+}
+/* Das Auswahlfeld fuellt seine Spalte - auch bei einer freien Position.
+   Ein schmaleres Feld hat hier keinen Platzgewinn: die Spalte ist fest, damit
+   alle Zeilen und die Kopfzeile untereinander fluchten. Ein verkuerztes Feld
+   liess darum nur eine sichtbare Luecke bis zur Beschreibung stehen. */
+.item-row .item-product{
+  width:100%;
+}
+.item-row textarea.item-description{
+  width:100%;
+  min-width:0;
+}
+/* Das Textarea der freien Position ist von Haus aus genau so hoch wie die
+   uebrigen Felder. Wer mehr braucht, zieht es am unteren Rand hoch. */
+.item-row textarea.item-description{
+  height:44px;
+  min-height:44px;
+  resize:vertical;
+  line-height:1.45;
+  padding-top:9px;
+  padding-bottom:9px;
+}
+.item-row-head{
+  padding:0 2px 0;
+}
+.item-row .item-quantity,
+.item-row .item-price{
+  text-align:right;
+}
+.item-row .item-tax{
+  text-align:center;
+  padding-left:7px;
+  padding-right:7px;
+}
+.item-row .item-unit{
+  padding-left:10px;
+  padding-right:8px;
+}
+#addItem{
+  width:100%;
+  margin-top:2px;
+}
+/* Rabattposition: sie sieht aus wie jede andere Position und ist nur daran
+   zu erkennen, dass Menge, Einheit und Steuer fehlen und der Preis ein
+   Minuszeichen traegt. Die Felder werden nicht einfach versteckt - sie
+   werden auf ihre Spalten der Kopfzeile gesetzt, damit Preis und Loesch-
+   knopf weiter genau unter ihrer Ueberschrift stehen. */
+.item-row.is-discount .item-quantity,
+.item-row.is-discount .item-unit,
+.item-row.is-discount .item-tax{
+  display:none;
+}
+.item-row.is-discount .item-product{
+  grid-column:1;
+}
+.item-row.is-discount .item-description{
+  grid-column:2;
+}
+.item-row.is-discount .item-price-field{
+  grid-column:5;
+}
+/* Die Gesamt-Spalte der normalen Zeile (Spalte 7) - ohne diese Zuweisung
+   rueckt sie in der Rabattzeile in die ausgeblendete Steuerspalte. */
+.item-row.is-discount .item-line-gross-field{
+  grid-column:7;
+}
+.item-row.is-discount .removeItem{
+  grid-column:8;
+}
+.document-terms-grid{
+  display:grid;
+  /* Das Fristfeld braucht Platz fuer TT.MM.JJJJ samt Kalendersymbol -
+     bei 110 px wurde die Jahreszahl abgeschnitten. */
+  grid-template-columns:130px minmax(190px,215px) minmax(170px,210px);
+  gap:14px;
+  align-items:end;
+}
+.document-terms-grid input{
+  width:100%;
+}
+@media(max-width:1180px){
+}
+@media(max-width:900px){
+  .item-row-head{display:none;}
+  .document-terms-grid{grid-template-columns:1fr;}
+}
+
+/* Document header: final row-based layout.
+   Each visual line is one shared HTML grid row, so left/right fields cannot drift vertically. */
+.paper-header{
+  display:block;
+}
+.document-title-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(240px,1.55fr) minmax(160px,1fr);
+  column-gap:32px;
+  margin:0 0 16px;
+}
+.document-title-row .document-title{
+  grid-column:1 / -1;
+  margin:0;
+  text-align:right;
+  font-size:31px;
+  font-weight:800;
+  line-height:1.05;
+}
+.document-header-table{
+  display:grid;
+  gap:10px;
+  width:100%;
+}
+.document-header-caption-row,
+.document-header-field-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(240px,1.55fr) minmax(160px,1fr);
+  column-gap:32px;
+  width:100%;
+  align-items:end;
+}
+.document-header-caption-row{
+  min-height:28px;
+}
+.document-header-caption-row h3{
+  margin:0;
+  align-self:end;
+}
+.document-header-field-row > label{
+  display:grid;
+  grid-template-rows:auto 45px;
+  gap:6px;
+  min-width:0;
+  margin:0;
+  align-self:stretch;
+}
+.document-header-field-row > label > input,
+.document-header-field-row > label > select{
+  width:100%;
+  min-width:0;
+  height:45px;
+  margin:0;
+}
+@media(max-width:1280px){
+  .document-title-row .document-title{text-align:left;}
+  .document-header-caption-row,
+  .document-header-field-row{grid-template-columns:1fr;}
+  .document-header-caption-row > :not(:first-child){display:none;}
+}
+
+/* Document header: isolated table layout.
+   The caption occupies a full table row, so it moves the complete form header
+   down. Every set of related fields shares the same HTML table row. */
+.document-header-shell{
+  width:100%;
+  min-width:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+}
+.document-header-matrix{
+  width:100%;
+  min-width:760px;
+  table-layout:fixed;
+  border-collapse:collapse;
+  border-spacing:0;
+  margin:0;
+  font-size:inherit;
+}
+.document-header-matrix .document-header-company-column{width:45%;}
+.document-header-matrix .document-header-number-column{width:34%;}
+.document-header-matrix .document-header-status-column{width:21%;}
+.document-header-matrix caption.document-header-caption{
+  caption-side:top;
+  padding:0 0 18px;
+  margin:0;
+  text-align:right;
+  font-size:31px;
+  font-weight:800;
+  line-height:1.05;
+  color:var(--text-strong);
+}
+.document-header-matrix th,
+.document-header-matrix td,
+[data-theme="dark"] .document-header-matrix th,
+.document-header-matrix thead th{
+  position:static;
+  padding:0;
+  border:0;
+  background:transparent;
+  text-align:left;
+  vertical-align:bottom;
+  cursor:default;
+}
+.document-header-matrix th + th,
+.document-header-matrix td + td{
+  padding-left:32px;
+}
+.document-header-matrix thead th{
+  padding-bottom:10px;
+  color:var(--text-strong);
+  font-size:18px;
+  font-weight:700;
+  line-height:1.25;
+  text-transform:none;
+  letter-spacing:0;
+  user-select:text;
+}
+.document-header-matrix tbody tr + tr td{
+  padding-top:12px;
+}
+.document-header-matrix tbody tr:hover td{
+  background:transparent;
+}
+.document-header-matrix label{
+  display:grid;
+  grid-template-rows:22px 45px;
+  gap:6px;
+  min-width:0;
+  margin:0;
+  font-size:14px;
+  font-weight:600;
+  line-height:22px;
+}
+.document-header-matrix td > label + label{
+  margin-top:16px;
+}
+.purchase-editor .document-header-matrix tbody tr + tr td{
+  padding-top:22px;
+}
+.document-header-matrix .document-number-field{min-width:0}
+.document-header-matrix input,
+.document-header-matrix select{
+  display:block;
+  width:100%;
+  min-width:0;
+  height:45px;
+  min-height:45px;
+  margin:0;
+}
+.document-conditions-editor{
+  display:grid;
+  gap:16px;
+  align-items:start;
+}
+.document-conditions-editor.two-columns{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.document-conditions-editor.one-column{
+  grid-template-columns:minmax(0,1fr);
+}
+.document-conditions-editor textarea{
+  min-height:88px;
+  resize:vertical;
+}
+.preview-text.preview-condition{
+  margin-top:8mm;
+  white-space:pre-line;
+}
+.preview-text.preview-condition + .preview-text.preview-condition{
+  margin-top:3mm;
+}
+@media(max-width:900px){
+  .document-header-matrix caption.document-header-caption{text-align:left;}
+  .document-conditions-editor.two-columns{grid-template-columns:1fr;}
+}
+
+/* Document positions: quantity counter and fixed two-decimal EUR price display. */
+.item-row .item-quantity[type="number"]{
+  text-align:right;
+  padding-left:7px;
+  padding-right:5px;
+}
+.item-price-field{
+  position:relative;
+  min-width:0;
+  width:100%;
+}
+.item-price-field .item-price,
+.item-price-field .item-line-total{
+  width:100%;
+  min-width:0;
+  text-align:right;
+  padding-right:27px;
+}
+.item-price-currency{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  pointer-events:none;
+  color:#475467;
+  font-weight:700;
+  line-height:1;
+}
+/* Das Minuszeichen der Rabattposition steht fest vor der Zahl und ist
+   deshalb immer sichtbar - auch waehrend der Eingabe. Getippt wird nur der
+   Betrag, das Vorzeichen liefert das Feld. */
+.item-price-field .item-price-sign{
+  position:absolute;
+  left:11px;
+  top:50%;
+  transform:translateY(-50%);
+  pointer-events:none;
+  color:#475467;
+  font-weight:700;
+  line-height:1;
+}
+.item-price-field.has-sign .item-price{
+  padding-left:22px;
+}
+.price-origin-badge{
+  position:absolute;
+  left:6px;
+  top:50%;
+  transform:translateY(-50%);
+  width:15px;
+  height:15px;
+  border-radius:5px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:9px;
+  font-weight:800;
+  line-height:1;
+  pointer-events:auto;
+  cursor:help;
+  user-select:none;
+  flex:none;
+}
+.price-origin-customer{
+  background:rgba(47,128,237,.14);
+  color:#2f80ed;
+  border:1px solid rgba(47,128,237,.35);
+}
+.price-origin-list{
+  background:rgba(98,116,144,.12);
+  color:#475467;
+  border:1px solid rgba(98,116,144,.3);
+}
+.price-origin-manual{
+  background:rgba(240,140,0,.14);
+  color:#c26a00;
+  border:1px solid rgba(240,140,0,.35);
+}
+.item-price-field.has-origin .item-price,
+.item-price-field.has-origin .item-line-total{
+  padding-left:25px;
+  padding-right:27px;
+}
+[data-theme="dark"] .price-origin-customer{
+  background:rgba(96,165,250,.22);
+  color:#9ec6f8;
+  border-color:rgba(96,165,250,.45);
+}
+[data-theme="dark"] .price-origin-list{
+  background:rgba(148,163,184,.2);
+  color:#b6c2d2;
+  border-color:rgba(148,163,184,.4);
+}
+[data-theme="dark"] .price-origin-manual{
+  background:rgba(251,180,54,.2);
+  color:#ffd28a;
+  border-color:rgba(251,180,54,.45);
+}
+.item-price-field .item-price:disabled + .item-price-currency,
+.item-price-field .item-line-total:disabled + .item-price-currency{
+  color:#667085;
+}
+.credit-source-card{
+  margin-top:18px;
+}
+.credit-source-card > h3{
+  margin-bottom:6px;
+}
+.credit-source-card > .muted{
+  margin-top:0;
+}
+
+/* Company billing/delivery address and document preset editor */
+.company-editor{gap:18px}
+.editor-section{display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.editor-section>h3{margin:0;color:var(--text-strong);font-size:16px;font-weight:700}
+.address-city-grid{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px;align-items:end}
+.address-city-grid>label,.address-city-grid input{min-width:0;width:100%}
+.address-same-check{margin:0}
+.delivery-address-fields{display:grid;gap:12px}
+
+/* Non-financial documents: delivery notes and order confirmations only show position data. */
+.item-row.nonfinancial,
+.item-row-head.nonfinancial{
+  grid-template-columns:minmax(180px,1.15fr) minmax(360px,2.7fr) 88px 44px;
+}
+.nonfinancial-document .items-editor{margin-top:2px}
+.nonfinancial-document .item-row .item-quantity{text-align:right}
+.theoretical-stock-option{
+  grid-column:1 / -1;
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  margin:0;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--panel-alt);
+  cursor:pointer;
+}
+.theoretical-stock-option.active{border-color:var(--accent);background:var(--selected)}
+.theoretical-stock-option input{flex:0 0 auto;width:17px;height:17px;margin-top:2px}
+.theoretical-stock-option span{display:grid;gap:2px}
+.theoretical-stock-option b{font-size:13px;color:var(--text-strong)}
+.theoretical-stock-option small{font-size:12px;color:var(--muted);font-weight:500}
+
+/* Orders and framework contracts */
+.order-editor{max-width:1180px;margin:0 auto}
+.modal-card.maximized-modal .order-editor{max-width:none;width:100%;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-large);padding:18px;color:var(--text)}
+.company-address-types{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.order-header-grid{display:grid;grid-template-columns:minmax(240px,1.35fr) minmax(170px,.85fr) minmax(210px,1.05fr) minmax(160px,.75fr);gap:16px;align-items:end}
+.order-header-grid>label{min-width:0}
+.order-header-grid>label:nth-child(5),.order-header-grid>label:nth-child(6){grid-column:auto}
+/* Kopf und Zeile teilen dasselbe Raster (8 Spalten): Position, Beschreibung,
+   Menge, Geliefert, Offen, Einheit, Preis, Entfernen-Button. */
+.order-item-head,.order-item-row{
+  display:grid;
+  grid-template-columns:minmax(170px,1.15fr) minmax(260px,1.9fr) 76px 86px 86px 92px minmax(120px,1fr) 44px;
+  gap:8px;
+  align-items:center;
+}
+/* Rahmenvertrag: zwei zusaetzliche Spalten (Mindestabnahme, Toleranz).
+   Mindestabnahme/Toleranz brauchen genug Breite, sonst laeuft die Kopfzeile
+   in die Nachbarspalte (Mindestabnahme + Toleranz ueberlagerten sich). */
+.order-item-head.contract-item-head,.order-item-row.contract-item-row{
+  grid-template-columns:minmax(140px,1fr) minmax(200px,1.5fr) 66px 72px 72px 112px 88px 78px minmax(110px,.9fr) 44px;
+}
+/* Kopf-Spalten, die es nur beim Rahmenvertrag gibt. */
+.order-item-head .contract-only{display:none}
+.order-item-head.contract-item-head .contract-only{display:block}
+.order-item-head{padding:0 2px;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.02em}
+.order-item-head>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.order-item-row{margin-top:8px}
+.order-item-row input,.order-item-row select{width:100%;min-width:0}
+.order-readonly-value{min-height:42px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel-alt);font-variant-numeric:tabular-nums}
+#addOrderItem{width:100%;margin-top:10px}
+.customer-price-list{display:grid;gap:8px;margin-bottom:10px}
+.customer-price-row{display:grid;grid-template-columns:minmax(240px,2fr) minmax(140px,1fr) 44px;gap:8px;align-items:center}
+.customer-price-row select{width:100%;min-width:0}
+.customer-price-row .item-price-field{min-width:0}
+@media(max-width:720px){.customer-price-row{grid-template-columns:1fr 1fr 44px}}
+.order-price-field .item-price{text-align:right}
+.order-price-head{justify-self:start;padding-left:2px}
+.order-delivery-head,.order-delivery-row{display:grid;grid-template-columns:minmax(140px,1fr) minmax(240px,2fr) 92px 92px 92px 120px;gap:10px;align-items:center}
+.order-delivery-head{padding:0 4px 7px;color:var(--muted);font-size:12px;font-weight:800;border-bottom:1px solid var(--line)}
+.order-delivery-row{padding:10px 4px;border-bottom:1px solid var(--line-soft)}
+.order-delivery-row input{text-align:right}
+
+/* Einkauf: Bestell-Editor (Lieferant, Nummern, Verknuepfung) und Positionsraster. */
+.purchase-header-grid{display:grid;grid-template-columns:minmax(240px,1.4fr) minmax(210px,1fr) minmax(150px,.75fr) minmax(150px,.75fr) minmax(150px,.75fr);gap:16px;align-items:end}
+.purchase-header-grid>label,.purchase-link-grid>label{min-width:0}
+.purchase-link-grid{display:grid;grid-template-columns:minmax(320px,1fr);gap:16px;align-items:end}
+/* Editor: Kopf und Zeile teilen dasselbe Raster: Produkt,
+   Beschreibung, Menge, Einheit, Einkaufspreis, Steuer, Entfernen-Button. Die
+   Produktspalte ist fest wie im Belegeditor (228px), damit die Beschreibung
+   den Rest bekommt; die Einheit ist breit genug fuer "Keine Einheit". */
+.purchase-item-head,.purchase-item-row{display:grid;grid-template-columns:228px minmax(160px,1fr) 92px 120px minmax(190px,1.05fr) 86px 44px;gap:8px;align-items:center}
+/* Bestellvorschlag nutzt dieselben Klassen, braucht aber 7 Spalten: Artikel,
+   Bezeichnung, Verfuegbar, Mindestbestand, Bestellmenge, EK-Preis, Checkbox. */
+.purchase-item-head.proposal-item-head,.purchase-item-row.proposal-item-row{grid-template-columns:minmax(150px,1fr) minmax(200px,1.4fr) 76px 96px 92px minmax(120px,1fr) 34px}
+.purchase-item-head{padding:0 2px;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.02em}
+.purchase-item-row{margin-top:8px}
+.purchase-item-row input,.purchase-item-row select{width:100%;min-width:0}
+/* Wie im Belegeditor: hohe Felder, damit die Zeile zur X-Taste passt. */
+.purchase-editor .purchase-item-row input,
+.purchase-editor .purchase-item-row select{height:44px;min-height:44px}
+.purchase-price-field .item-price{text-align:right}
+/* Preisbuendelung: der Einkaufspreis darf für mehrere Einheiten stehen
+   (z.B. 520 je 1000 kg). Untere Zeile im Preisfeld, deshalb nicht 44px hoch. */
+.price-basis-row{display:flex;align-items:center;gap:6px;margin-top:6px;color:var(--muted);font-size:13px}
+.price-basis-row input{width:86px;height:32px;min-height:32px;padding:0 8px;text-align:right}
+.price-basis-row .price-basis-unit{white-space:nowrap;font-weight:700}
+.purchase-item-row .purchase-price-field .item-price-currency{top:22px}
+.purchase-item-row .purchase-price-field .price-basis-select{margin-top:0;width:100%}
+.purchase-editor .purchase-item-row .price-basis-select,
+.proposal-item-row .price-basis-select{height:44px;min-height:44px;font-size:15px;line-height:20px;padding:10px 38px 10px 12px;font-weight:400;cursor:pointer}
+.purchase-editor .purchase-item-row .price-basis-select:hover:not(:disabled),
+.proposal-item-row .price-basis-select:hover:not(:disabled){border-color:var(--accent);background-color:var(--hover)}
+.purchase-editor .purchase-item-row .price-basis-select:focus,
+.proposal-item-row .price-basis-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus);background-color:var(--panel)}
+.proposal-item-row .price-basis-select{margin-top:0}
+.purchase-item-row .purchase-price-field{display:flex;align-items:center;flex-wrap:wrap;min-width:0}
+.purchase-item-row .purchase-price-field .item-price{flex:1 1 92px;min-width:0}
+.purchase-item-row .purchase-price-field .price-basis-select{flex:0 0 118px;margin-left:6px;margin-top:0}
+.proposal-item-row .purchase-price-field{display:flex;align-items:center;flex-wrap:wrap;min-width:0}
+.proposal-item-row .purchase-price-field .item-price{flex:1 1 76px;min-width:0}
+.proposal-item-row .purchase-price-field .price-basis-select{flex:0 0 88px;margin-left:6px;margin-top:0}
+.purchase-price-head{justify-self:start;padding-left:2px}
+.purchase-tax-rate{min-height:44px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel-alt);font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.purchase-ref-label{margin-top:2px}
+#addPurchaseItem{width:100%;margin-top:10px}
+
+/* Bestellvorschlag: Statistik-Karten, Gruppenkoepfe, Hinweis-Badges. */
+.proposal-intro{margin-bottom:2px}
+.proposal-stats{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:12px;margin:6px 0 12px}
+.proposal-stats .card{display:flex;flex-direction:column;gap:2px;padding:10px 14px}
+.proposal-stats .card span{color:var(--muted);font-size:12px;font-weight:700}
+.proposal-stats .card b{font-size:17px;font-variant-numeric:tabular-nums}
+.proposal-group{border:1px solid var(--line);border-radius:9px;padding:10px 12px 12px;margin-top:10px;background:var(--panel-alt)}
+.proposal-group-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.proposal-group-check{display:inline-flex;align-items:center;gap:7px;margin:0}
+.proposal-group-total{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+.proposal-supplier-badge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.proposal-supplier-badge.warn{color:#8a5300;background:#fff3d6;border-color:#e5c36a}
+.proposal-include-check{display:inline-flex;justify-content:center;margin:0}
+.proposal-qty-head{padding-left:2px}
+.proposal-item-row input[name="quantity"]{text-align:right}
+[data-theme="dark"] .proposal-supplier-badge.warn,
+.dark .proposal-supplier-badge.warn{color:#ffd57a;background:#3a2f14;border-color:#6b5a1e}
+html[data-theme="dark"] .proposal-supplier-badge.warn{color:#ffd57a;background:#3a2f14;border-color:#6b5a1e}
+
+@media(max-width:1050px){
+  .purchase-header-grid{grid-template-columns:1fr 1fr 1fr}
+  .purchase-item-head{display:none}
+  .purchase-item-row{grid-template-columns:1fr 1fr 80px 150px 130px 44px}
+  .purchase-item-row.proposal-item-row{grid-template-columns:1fr 1fr 76px 96px 92px 120px 34px}
+}
+@media(max-width:760px){
+  .purchase-header-grid{grid-template-columns:1fr}
+  .purchase-item-row,.purchase-item-row.proposal-item-row{grid-template-columns:1fr}
+}
+@media(max-width:1050px){
+  .order-header-grid{grid-template-columns:1fr 1fr}
+  .order-item-head{display:none}
+  .order-item-row{grid-template-columns:1fr 1fr 86px 86px 86px 104px 120px 44px}
+  .order-item-row.contract-item-row{grid-template-columns:1fr 1fr 86px 86px 86px 104px 104px 110px 120px 44px}
+  .item-row.nonfinancial,.item-row-head.nonfinancial{grid-template-columns:minmax(150px,1fr) minmax(240px,2fr) 82px 44px}
+}
+@media(max-width:760px){
+  .address-city-grid,.order-header-grid{grid-template-columns:1fr}
+  .order-item-row,.order-item-row.contract-item-row,.order-delivery-row{grid-template-columns:1fr}
+  .order-delivery-head{display:none}
+  .item-row.nonfinancial{grid-template-columns:1fr}
+}
+
+/* Seller-issued invoice corrections: free financial positions, no payment terms. */
+.credit-document .credit-reference-note{
+  margin-top:-2px;
+  padding:11px 13px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--panel-alt);
+  font-size:13.5px;
+  line-height:1.4;
+}
+.credit-document .credit-source-reference{
+  font-weight:700;
+}
+.item-row.credit,
+.item-row-head.credit{
+  grid-template-columns:minmax(220px,1fr) 88px 116px 108px 72px 112px 44px;
+}
+/* Steuerbefreit: die Steuerspalte faellt weg, alle uebrigen bleiben.
+   Vorher standen hier nur fuenf Spalten fuer sechs Felder - dadurch
+   bekam die Beschreibung 72 px, der Preis 44 px und der Entfernen-Knopf
+   rutschte in die naechste Zeile. Sobald ein steuerbefreiter Kunde gewaehlt
+   war, war das Beschreibungsfeld unbrauchbar. */
+.item-row.no-tax,
+.item-row-head.no-tax{
+  grid-template-columns:228px minmax(180px,1fr) 88px 116px 104px 112px 44px;
+}
+.item-row.credit.no-tax,
+.item-row-head.credit.no-tax{
+  grid-template-columns:minmax(220px,1fr) 88px 116px 108px 112px 44px;
+}
+.item-row.credit .item-description{
+  min-width:0;
+}
+.item-row.credit .item-line-total{
+  text-align:right;
+}
+.credit-totals{
+  width:min(430px,100%);
+}
+.credit-totals .totals-grand{
+  margin-top:3px;
+  padding-top:9px;
+  border-top:1px solid var(--line);
+  font-size:16px;
+}
+@media(max-width:980px){
+  /* Sieben Felder, also sieben Spalten - vorher standen hier nur sechs und
+     der Entfernen-Knopf rutschte in die naechste Zeile. */
+  .item-row.credit,.item-row-head.credit{grid-template-columns:minmax(240px,1fr) 70px 88px 104px 70px 104px 42px;}
+  .item-row.credit.no-tax,.item-row-head.credit.no-tax{grid-template-columns:minmax(240px,1fr) 70px 88px 104px 104px 42px;}
+}
+@media(max-width:760px){
+  .item-row-head.credit{display:none;}
+  .item-row.credit{grid-template-columns:1fr;}
+  .credit-totals{width:100%;}
+}
+
+/* Product editor / bill of materials */
+.product-editor{max-width:1240px;margin:0 auto}
+.editor-section{display:grid;gap:14px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.editor-section>h3,.section-title-row h3{margin:0;color:var(--text-strong);font-size:17px;font-weight:700}
+.section-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.section-title-row p{margin:4px 0 0}
+/* Stammdaten im Produktformular: Nummernfeld breit genug und alle Eingaben gleich hoch. */
+.product-master-grid{
+  grid-template-columns:minmax(320px,1.15fr) minmax(360px,1.65fr) minmax(220px,.9fr);
+  align-items:start;
+}
+.product-master-grid>label{align-self:start}
+.series-preview{margin:4px 0 2px;padding:14px 16px;background:var(--panel-alt);border:1px solid var(--line);border-radius:8px}
+.series-preview-title{font-weight:700;color:var(--text-strong);margin-bottom:10px}
+.series-preview-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:6px 0}
+.series-preview-row span{min-width:190px;color:var(--muted);font-size:13px}
+.series-preview-row b{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.02em;color:var(--text-strong)}
+.series-preview-note{margin:10px 0 0;color:var(--muted);font-size:13px}
+
+.product-master-grid .product-series-field{grid-column:1 / -1;max-width:520px}
+.product-series-field select{width:100%}
+.product-master-grid input{min-height:44px}
+.product-values-grid{display:grid;grid-template-columns:minmax(240px,1.45fr) minmax(150px,.9fr) minmax(150px,.9fr) minmax(115px,.7fr) minmax(140px,.8fr) minmax(160px,.9fr);gap:18px;align-items:end}
+.product-values-grid>label,.product-values-grid .money-input{min-width:0}
+.product-values-grid input,.product-values-grid select{width:100%;min-width:0}
+@media(max-width:1120px){
+  .product-master-grid{grid-template-columns:minmax(300px,1.05fr) minmax(340px,1.35fr);}
+  .product-master-grid>label:last-child{grid-column:1 / -1;}
+  .product-values-grid{grid-template-columns:repeat(3,minmax(170px,1fr));}
+}
+@media(max-width:740px){
+  .product-master-grid,.product-values-grid{grid-template-columns:1fr;}
+  .product-master-grid>label:last-child{grid-column:auto;}
+}
+.money-input,.item-price-field{position:relative;display:block}
+.money-input input,.item-price-field input{width:100%;padding-right:34px;text-align:right}
+.money-input>span,.item-price-field .item-price-currency{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);font-weight:700}
+.product-stock-summary{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:12px}
+.product-stock-summary>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--panel-alt);border:1px solid var(--line);border-radius:7px}
+.product-stock-summary span{color:var(--muted);font-size:13px;font-weight:700}.product-stock-summary b{color:var(--text-strong);font-size:18px}
+/* Dienstleistung: Option im Produkt, Merkmal in der Liste. */
+.product-service-check{
+  /* Zwei Zeilen: Kaestchen und Bezeichnung oben, der Hinweis darunter und
+     eingerueckt. Alles in eine Zeile gezogen laeuft der Text quer durch den
+     ganzen Dialog und wirkt unruhig. */
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:center;
+  column-gap:10px;
+  row-gap:4px;
+  margin:0;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--panel-alt);
+  font-weight:400;
+  color:var(--text);
+}
+/* Die allgemeine Formularregel (padding, min-height) darf das Kaestchen nicht
+   aufblaehen - darum hier ausdruecklich eine eigene Groesse. */
+.product-service-check input[type="checkbox"]{
+  grid-row:1;
+  justify-self:start;
+  width:16px;height:16px;min-height:0;padding:0;margin:0;
+}
+.product-service-check>b{grid-row:1;justify-self:start;font-weight:700;color:var(--text-strong)}
+.product-service-check .field-hint{grid-row:2;grid-column:2;max-width:78ch;margin-top:0}
+.bom-section.service-hidden{opacity:.45}
+.bom-section.service-hidden h3,.bom-section.service-hidden .muted{pointer-events:none}
+.service-badge{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:26px;max-width:100%;border-radius:999px;padding:0 11px;background:#eef4ff;color:#28457f;font-size:13px;font-weight:800;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.purchase-history-hint{margin-top:4px}.purchase-history-hint b{color:var(--text-strong)}
+/* Multi selection hint for tables that allow ctrl/shift selection. */
+.table-selection-hint{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px;font-size:12.5px}
+.table-selection-count{font-weight:800;color:var(--accent);white-space:nowrap}
+@media (max-width:760px){.table-selection-hint{align-items:flex-start;flex-direction:column;gap:4px}}
+
+/* Monthly summary of archived stock movement values. */
+.archive-month-summary{margin:0 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel-alt);min-width:0}
+.archive-month-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.archive-month-head h4{margin:0;font-size:14px}
+.archive-month-chart{display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 6px;padding:6px 4px 0;border-bottom:1px solid var(--line);margin-bottom:12px;min-width:0}
+.archive-month-chart-row{display:flex;align-items:flex-end;gap:6px;width:100%;height:120px}
+.archive-month-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:30px;flex:1 1 0;height:100%}
+.archive-month-bar{width:100%;max-width:46px;border-radius:5px 5px 0 0;background:var(--accent);opacity:.85;min-height:4px}
+.archive-month-col:hover .archive-month-bar{opacity:1}
+.archive-month-tick{font-size:11px;color:var(--muted);font-weight:700}
+.archive-month-table-wrap{overflow-x:auto;min-width:0}
+.archive-month-table{width:100%;border-collapse:collapse;font-size:13px}
+.archive-month-table th,.archive-month-table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.archive-month-table th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.03em}
+.archive-month-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.archive-month-table .num.negative{color:var(--danger)}
+.archive-month-table tbody tr:last-child td{border-bottom:none;font-weight:700}
+@media (max-width:760px){.archive-month-chart-row{height:96px;gap:4px}.archive-month-col{min-width:24px}.archive-month-table th,.archive-month-table td{padding:5px 6px}}
+.muted-row td{color:var(--muted)}
+.bom-head,.bom-row{display:grid;grid-template-columns:minmax(300px,1fr) 180px 44px;gap:10px;align-items:center}
+.bom-head{padding:0 2px;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.02em}
+#bomRows{display:grid;gap:10px}.bom-row .button{min-width:44px;padding-left:0;padding-right:0}.small-empty{padding:14px}
+.theme-choice-grid{display:flex;gap:8px;flex-wrap:wrap}.theme-choice.active{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.appearance-toggle-card{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel-alt);cursor:pointer}
+.appearance-toggle-card input{width:18px;height:18px;margin-top:2px;flex:0 0 auto}
+.appearance-toggle-card span{display:grid;gap:3px}
+.appearance-toggle-card b{color:var(--text-strong)}
+.appearance-toggle-card small{color:var(--muted);font-weight:400;line-height:1.4}
+
+/* Dark mode: same geometry, semantic dark surfaces. */
+:root{color-scheme:light}
+[data-theme="dark"]{
+  --accent:#5ba0f5;
+  --accent-hover:#6fabf7;
+  --accent-rgb:91,160,245;
+  --bg:#17191c;
+  --panel:#202327;
+  --panel-alt:#25282d;
+  --panel-alt-2:#2b2f34;
+  --hover:rgba(var(--accent-rgb),.13);
+  --pressed:rgba(var(--accent-rgb),.19);
+  --selected:rgba(var(--accent-rgb),.22);
+  --text:#e4e7eb;
+  --text-strong:#f5f7fa;
+  --muted:#a7b0bc;
+  --icon:#c3cad3;
+  --line:#3b4148;
+  --line-soft:#2f343a;
+  --danger:#f97066;
+  --warning:#fdb022;
+  --field:#272b30;
+  --focus:rgba(var(--accent-rgb),.30);
+  color-scheme:dark;
+}
+[data-theme="dark"] .button.danger{background:var(--panel);border-color:rgba(249,112,102,.45);color:var(--danger)}
+[data-theme="dark"] th{background:var(--panel-alt)}
+[data-theme="dark"] .status.warn{background:rgba(253,176,34,.18);color:#ffd28a}
+[data-theme="dark"] .status.error{background:rgba(249,112,102,.18);color:#ffb3ac}
+[data-theme="dark"] .cockpit-stat{background:var(--panel-alt)}
+[data-theme="dark"] .lifetime-badge.ok{background:rgba(91,160,245,.16);color:#9cc4f8}
+[data-theme="dark"] .lifetime-badge.soon{background:rgba(253,176,34,.18);color:#ffd28a}
+[data-theme="dark"] .lifetime-badge.expired{background:rgba(249,112,102,.18);color:#ffb3ac}
+[data-theme="dark"] .lifetime-badge.none{background:var(--panel-alt-2);color:var(--muted)}
+[data-theme="dark"] .status.tax-exempt-badge{background:rgba(148,163,184,.20);color:#c3ccda;border:1px solid rgba(148,163,184,.45)}
+[data-theme="dark"] .preview-tax-exempt-note{color:#9aa4b2}
+[data-theme="dark"] .status{color:#9ec6f8}
+[data-theme="dark"] .status{background:rgba(91,160,245,.30);border:1px solid rgba(91,160,245,.60)}
+
+/* Pills and active filter chips: accent text needs a lighter tone on dark surfaces,
+   otherwise it sits on its own tint (contrast ~2.2:1). */
+[data-theme="dark"] .required-pill{background:rgba(91,160,245,.30);color:#9ec6f8}
+[data-theme="dark"] .ribbon-action-button.active:not(.primary){color:#9ec6f8}
+
+/* Primary/accent-filled buttons: darken the fill in dark mode so white text passes
+   contrast (mix is accent-based, so the user's chosen color still drives the tone). */
+[data-theme="dark"] .button.primary,
+[data-theme="dark"] .theme-choice.active,
+[data-theme="dark"] .settings-nav button.active{
+  background:color-mix(in srgb,var(--accent) 78%,#000);
+  border-color:color-mix(in srgb,var(--accent) 78%,#000);
+}
+[data-theme="dark"] .button.primary:hover{
+  background:color-mix(in srgb,var(--accent) 86%,#000);
+  border-color:color-mix(in srgb,var(--accent) 86%,#000);
+}
+[data-theme="dark"] .modal{background:rgba(0,0,0,.58)}
+[data-theme="dark"] .modal-card.maximized-modal .modal-body{background:#181b1f}
+[data-theme="dark"] .document-shell{background:#181b1f;border-color:var(--line)}
+[data-theme="dark"] .paper{background:#f8f9fa;color:#111827;border-color:#4b5158;color-scheme:light}
+[data-theme="dark"] .paper input,[data-theme="dark"] .paper select,[data-theme="dark"] .paper textarea{background:#fff;color:#111827;border-color:#cbd5df;color-scheme:light}
+[data-theme="dark"] .paper input[disabled]{background:#f3f5f4;color:#475467}
+[data-theme="dark"] .paper .button:not(.primary):not(.danger){background:#fff;color:#111827;border-color:#cbd5df}
+[data-theme="dark"] .paper .button.danger{background:#fff;color:#b42318;border-color:#f0b8b2}
+
+/* Row-remove (X) buttons in dark mode: scoped override, must come after the generic
+   [data-theme="dark"] .button.danger rule to win the cascade. */
+[data-theme="dark"] .item-row .removeItem,
+[data-theme="dark"] .order-item-row .removeOrderItem{
+  background:rgba(249,112,102,.12);
+  border-color:rgba(249,112,102,.45);
+  color:var(--danger);
+}
+[data-theme="dark"] .item-row .removeItem:hover:not([disabled]),
+[data-theme="dark"] .order-item-row .removeOrderItem:hover:not([disabled]){
+  background:rgba(249,112,102,.24);
+  border-color:var(--danger);
+}
+[data-theme="dark"] .item-row .removeItem[disabled],
+[data-theme="dark"] .order-item-row .removeOrderItem[disabled]{
+  background:var(--panel-alt);
+  border-color:var(--line);
+  color:var(--muted);
+}
+
+/* Inside the printable paper (document editor), the X button keeps its dark-tint
+   style in dark mode; the light paper look is irrelevant for it. */
+[data-theme="dark"] .paper .item-row .removeItem,
+[data-theme="dark"] .paper .order-item-row .removeOrderItem{
+  background:rgba(249,112,102,.12);
+  border-color:rgba(249,112,102,.45);
+  color:var(--danger);
+}
+
+/* Bestellzeile: die X-Taste uebernimmt das Design der Belegpositionszeile
+   (identische Werte fuer hell, dunkel und die Papieroberflaeche). */
+.purchase-item-row .removePurchaseItem{
+  height:44px;
+  min-height:44px;
+  width:44px;
+  min-width:44px;
+  padding:0;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:700;
+  line-height:1;
+  background:var(--danger-soft,rgba(180,35,24,.08));
+  border:1px solid var(--danger-border,rgba(180,35,24,.28));
+  color:var(--danger);
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.purchase-item-row .removePurchaseItem:hover:not([disabled]){
+  background:rgba(180,35,24,.16);
+  border-color:var(--danger);
+  color:var(--danger);
+}
+.purchase-item-row .removePurchaseItem[disabled]{
+  opacity:.45;
+  cursor:not-allowed;
+  background:var(--panel-alt);
+  border-color:var(--line);
+  color:var(--muted);
+}
+[data-theme="dark"] .purchase-item-row .removePurchaseItem{
+  background:rgba(249,112,102,.12);
+  border-color:rgba(249,112,102,.45);
+  color:var(--danger);
+}
+[data-theme="dark"] .purchase-item-row .removePurchaseItem:hover:not([disabled]){
+  background:rgba(249,112,102,.24);
+  border-color:var(--danger);
+}
+[data-theme="dark"] .purchase-item-row .removePurchaseItem[disabled]{
+  background:var(--panel-alt);
+  border-color:var(--line);
+  color:var(--muted);
+}
+[data-theme="dark"] .paper .purchase-item-row .removePurchaseItem{
+  background:rgba(249,112,102,.12);
+  border-color:rgba(249,112,102,.45);
+  color:var(--danger);
+}
+
+
+/* Document editor in dark mode: the surrounding editor uses the application
+   theme; only the printable PDF paper stays light. */
+
+/* Attachments, immutable document outputs and financial history */
+.attachment-section,.document-output-section,.financial-history{gap:12px}
+.attachment-list{display:grid;gap:8px}
+.attachment-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel-alt)}
+.attachment-row>div:first-child{display:grid;gap:2px;min-width:0}
+.attachment-row b,.attachment-row strong{color:var(--text-strong)}
+.attachment-row span{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.attachment-actions{display:flex!important;grid-auto-flow:column;gap:8px;flex:0 0 auto}
+.attachment-actions .button,.attachment-row>.button{min-height:34px;padding:7px 11px}
+.warning-box{border-left:4px solid var(--warning);background:var(--panel-alt)}
+.warning-box b{color:var(--warning)}
+.paper .warning-box{border-color:#e6c15b;border-left-color:#b54708;background:#fff9e8;color:#344054}
+.paper .warning-box b{color:#8a4b08}
+.paper .attachment-row{background:#f8f9fb;border-color:#d8dee6;color:#111827}
+.paper .attachment-row span{color:#667085}
+@media(max-width:720px){.attachment-row{align-items:flex-start;flex-direction:column}.attachment-actions{width:100%;display:flex!important}.attachment-actions .button{flex:1}}
+
+/* On very narrow windows keep the centered desktop design scrollable from the first tab. */
+@media(max-width:720px){
+  .office-tabstrip{justify-content:flex-start}
+  .tabstrip-side{flex:0 0 auto}
+  .nav{margin:0;padding-left:8px;padding-right:8px}
+}
+
+/* Product list hierarchy / bill-of-materials view */
+.ribbon-action-button.active:not(.primary){
+  background:var(--selected);
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.ribbon-action-button.active:not(.primary) .ribbon-command-icon{color:var(--accent)}
+.product-table-wrap table{min-width:1180px}
+.product-table-wrap th[data-field="component_of"]{min-width:250px}
+.product-parent-cell{min-width:250px}
+.product-parent-cell .product-component-badge{margin-right:8px;vertical-align:middle}
+.product-parent-list{display:inline;line-height:1.45;color:var(--text)}
+.product-tree-child td{background:color-mix(in srgb,var(--panel-alt) 46%,var(--panel))}
+.product-tree-child:hover td{background:var(--hover)}
+.product-tree-name{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-height:22px;
+  padding-left:calc(var(--product-tree-depth,0) * 22px);
+  white-space:nowrap;
+}
+.product-tree-indent{display:none}
+.product-tree-branch{color:var(--accent);font-weight:800;flex:0 0 auto}
+.product-tree-toggle,
+.product-tree-toggle-spacer{
+  width:22px;
+  height:22px;
+  flex:0 0 22px;
+}
+.product-tree-toggle{
+  display:inline-grid;
+  place-items:center;
+  border:0;
+  padding:0;
+  border-radius:5px;
+  background:transparent;
+  color:var(--accent);
+  cursor:pointer;
+  font:inherit;
+  font-weight:900;
+  line-height:1;
+}
+.product-tree-toggle:hover{background:var(--hover)}
+.product-tree-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.product-tree-toggle-spacer{display:inline-block}
+.hierarchy-enabled tr[data-tree-depth="0"] td{font-weight:600}
+.hierarchy-enabled tr[data-tree-depth]:not([data-tree-depth="0"]) td:not(.product-name-cell):not(.product-parent-cell){font-weight:400}
+[data-theme="dark"] .product-tree-child td{background:color-mix(in srgb,var(--panel-alt) 58%,var(--panel))}
+[data-theme="dark"] .product-tree-child:hover td{background:var(--hover)}
+
+.placeholder-legend{
+  display:grid;
+  gap:12px;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  background:var(--panel-alt);
+}
+.placeholder-legend > div:first-child{display:grid;gap:3px}
+.placeholder-legend b{color:var(--text-strong)}
+.placeholder-legend span{color:var(--muted);font-size:13px;line-height:1.35}
+.placeholder-legend-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:12px 18px;
+}
+.placeholder-legend h4{
+  margin:0 0 8px;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.placeholder-legend p{
+  display:grid;
+  grid-template-columns:minmax(110px,max-content) 1fr;
+  align-items:start;
+  gap:10px;
+  margin:6px 0;
+}
+.placeholder-legend code{
+  display:inline-flex;
+  width:max-content;
+  padding:2px 6px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--panel);
+  color:var(--accent);
+  font-weight:800;
+  white-space:nowrap;
+}
+
+/* Per-table column customisation. The shipped columns stay locked as the safe default. */
+.table-column-shell{min-width:0}
+.table-column-toolbar{display:flex;justify-content:flex-end;align-items:center;min-height:36px;margin:0 0 8px;position:relative;z-index:4}
+.table-column-menu{position:relative}
+.table-column-menu>summary{list-style:none;cursor:pointer;user-select:none;min-height:34px;display:inline-flex;align-items:center}
+.table-column-menu>summary::-webkit-details-marker{display:none}
+.table-column-menu[open]>summary{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus)}
+.table-column-popover{position:absolute;right:0;top:calc(100% + 7px);width:min(410px,88vw);max-height:min(620px,70vh);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:11px;box-shadow:0 14px 34px rgba(16,24,40,.18);padding:14px;z-index:25}
+.table-column-popover-head{display:grid;gap:3px;padding:2px 2px 10px;border-bottom:1px solid var(--line-soft)}
+.table-column-popover-head>b{color:var(--text-strong)}
+.table-column-popover-head>span{font-size:12.5px;color:var(--muted)}
+.table-column-list{display:grid;gap:5px;padding:10px 0;max-height:430px;overflow:auto}
+.table-column-choice{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:center;margin:0;padding:8px 9px;border-radius:8px;font-weight:600;cursor:pointer}
+.table-column-choice:hover{background:var(--hover)}
+.table-column-choice.locked{cursor:default;background:var(--panel-alt)}
+.table-column-choice.locked:hover{background:var(--panel-alt)}
+.table-column-choice input{margin:0}
+.table-column-choice small{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.table-column-empty{padding:12px;color:var(--muted);font-size:13px;text-align:center}
+.table-column-actions{display:flex;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.table-section-card{display:grid;gap:10px;padding:16px}
+.table-section-card .table-column-toolbar{margin-bottom:8px}
+.table-section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.table-section-heading h3{margin:0 0 4px;color:var(--text-strong);font-size:16px;text-transform:none;letter-spacing:0}
+.table-section-heading p{margin:0}
+
+/* Einklappbare Tabellenabschnitte (obere Tabelle in Tabs mit zwei Tabellen) */
+.table-section-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.table-section-count{font-size:12px;color:var(--muted);white-space:nowrap}
+.table-section-toggle{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.table-section-toggle-icon{font-size:12px;line-height:1}
+.table-section-body{display:grid;gap:10px;min-width:0}
+.table-section-body[hidden]{display:none}
+.collapsible-section.collapsed .table-section-heading{align-items:center}
+@media (max-width:720px){
+  .table-section-heading{flex-wrap:wrap}
+  .table-section-actions{width:100%;justify-content:space-between}
+}
+
+
+/* Own-company logo settings */
+.company-logo-settings{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:center;margin:0 0 18px;padding:14px;border:1px solid var(--line-soft);border-radius:10px;background:var(--panel-alt)}
+.company-logo-preview{width:190px;height:105px;display:grid;place-items:center;overflow:hidden;border:1px dashed var(--line);border-radius:9px;background:var(--panel);padding:10px}
+.company-logo-preview img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.company-logo-placeholder{font-size:13px;color:var(--muted);text-align:center}
+.company-logo-copy{display:grid;gap:5px;min-width:0}
+.company-logo-copy>b{color:var(--text-strong)}
+.company-logo-copy>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.company-logo-copy>small{color:var(--muted)}
+.company-logo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
+
+/* Finance overview */
+.finance-cards .metric{font-size:30px}
+.finance-card-hint{display:block;margin-top:7px;font-size:12px;line-height:1.35;color:var(--muted)}
+.finance-note{margin:0}
+
+/* Company contacts */
+.company-contacts-section{gap:14px}
+.company-contacts-section .section-title-row p{margin:4px 0 0}
+.company-contact-list{display:grid;gap:10px}
+.company-contact-row{display:grid;grid-template-columns:minmax(150px,1.25fr) minmax(130px,1fr) minmax(190px,1.35fr) minmax(150px,1fr) auto auto;gap:10px;align-items:end;padding:12px;border:1px solid var(--line-soft);border-radius:9px;background:var(--panel-alt)}
+.company-contact-row label{margin:0;min-width:0}
+.company-contact-default{align-self:end;min-height:42px;white-space:nowrap;padding:0 4px}
+.company-contact-remove{align-self:end;min-height:42px}
+
+@media(max-width:1180px){
+  .company-contact-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .company-contact-default,.company-contact-remove{justify-self:start}
+}
+@media(max-width:720px){
+  .company-logo-settings{grid-template-columns:1fr}
+  .company-logo-preview{width:100%;max-width:260px}
+  .company-contact-row{grid-template-columns:1fr}
+  .table-column-popover{position:fixed;right:12px;left:12px;top:120px;width:auto;max-height:70vh}
+  .table-column-actions{flex-direction:column}
+}
+.table-section-card.credit-source-card{margin-top:0}
+
+/* CSV-Import-Assistent */
+.import-settings-card{
+  display:flex;
+  justify-content:space-between;
+  gap:24px;
+  align-items:center;
+}
+.import-page{display:grid;gap:16px}
+.import-control-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.import-control-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.import-file-button{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}
+.import-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:13px}
+.import-meta span{background:var(--panel-alt);border:1px solid var(--line-soft);border-radius:999px;padding:4px 9px}
+.import-split{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(420px,1.05fr);
+  gap:16px;
+  align-items:start;
+}
+.import-pane{min-width:0;max-height:none;overflow:visible}
+.import-left-pane .table-wrap,
+.import-right-pane .table-wrap{max-height:55vh;overflow:auto}
+.import-drop-zone{
+  min-height:300px;
+  border:2px dashed var(--line);
+  border-radius:var(--radius-large);
+  display:grid;
+  place-items:center;
+  align-content:center;
+  gap:6px;
+  color:var(--muted);
+  background:var(--panel-alt);
+  text-align:center;
+  padding:28px;
+}
+.import-drop-zone b{color:var(--text-strong);font-size:18px}
+.import-drop-target{
+  display:grid;
+  place-items:center;
+  align-content:center;
+  gap:6px;
+  min-height:120px;
+  padding:22px;
+  text-align:center;
+  color:var(--muted);
+  border:2px dashed var(--line);
+  border-radius:var(--radius-large);
+  background:var(--panel-alt);
+  transition:border-color .12s ease,background .12s ease,color .12s ease;
+}
+.import-drop-target b{color:var(--text-strong);font-size:17px}
+.import-drop-icon{font-size:26px;line-height:1;color:var(--accent,#5b8cff)}
+.import-page.import-dragover .import-drop-target,
+.import-drop-target.import-dragover{
+  border-color:var(--accent,#5b8cff);
+  background:color-mix(in srgb,var(--accent,#5b8cff) 12%,var(--panel-alt));
+  color:var(--text-strong);
+}
+.import-page.import-dragover .import-drop-target b{color:var(--text-strong)}
+.import-options-card{display:grid;gap:10px;align-content:start}
+.import-options-card .import-settings-grid{margin:0}
+.import-hint{margin:0;font-size:13px}
+.import-settings-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:10px 0;
+}
+.import-candidates{margin:4px 0 12px}
+.import-mapping-details{
+  border:1px solid var(--line);
+  border-radius:var(--radius-large);
+  padding:10px 12px;
+  background:var(--panel-alt);
+  margin-bottom:12px;
+}
+.import-mapping-details summary{cursor:pointer;font-weight:700;color:var(--text-strong)}
+.import-mapping-list{display:grid;gap:8px;margin-top:12px}
+.import-mapping-row{
+  display:grid;
+  grid-template-columns:minmax(145px,.8fr) minmax(160px,1fr) minmax(160px,1fr);
+  gap:10px;
+  align-items:end;
+  padding:9px;
+  border:1px solid var(--line-soft);
+  border-radius:var(--radius);
+  background:var(--panel);
+}
+.import-mapping-row b{display:inline-block;margin-right:8px;color:var(--text-strong)}
+.import-mapping-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.required-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 6px;
+  border-radius:999px;
+  background:var(--selected);
+  color:var(--accent);
+  font-size:11px;
+  font-weight:700;
+}
+.import-mapping-empty{padding:12px;color:var(--muted)}
+.import-preview-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin:12px 0}
+.import-summary-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:8px;
+  margin:0 0 12px;
+}
+.import-summary-grid div{
+  border:1px solid var(--line-soft);
+  background:var(--panel-alt);
+  border-radius:var(--radius);
+  padding:10px;
+  display:grid;
+  gap:2px;
+}
+.import-summary-grid b{font-size:20px;color:var(--text-strong)}
+.import-summary-grid span{font-size:12px;color:var(--muted)}
+@media (max-width:1200px){
+  .import-split{grid-template-columns:1fr}
+  .import-settings-card,.import-control-card{align-items:stretch;flex-direction:column}
+  .import-control-actions{justify-content:flex-start}
+}
+@media (max-width:760px){
+  .import-settings-grid,.import-mapping-row,.import-summary-grid{grid-template-columns:1fr}
+}
+
+/* Archive redesign, finance card sizing and in-editor PDF preview */
+.cards.finance-cards{
+  grid-template-columns:repeat(3,minmax(300px,1fr));
+  gap:18px;
+}
+.cards.finance-cards .card{
+  min-height:138px;
+  padding:22px;
+}
+.finance-cards .metric{
+  font-size:34px;
+  line-height:1.05;
+  overflow-wrap:anywhere;
+}
+.finance-cards h3{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.archive-detail-metrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(280px,1fr));
+  gap:16px;
+  margin-bottom:16px;
+}
+.archive-order-detail{display:grid;gap:16px}
+.archive-order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.archive-order-head h3{margin:0 0 4px;color:var(--text-strong)}
+.pdf-inline-viewer{height:calc(100vh - 140px);min-height:520px;background:#32363b;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.pdf-inline-viewer iframe{width:100%;height:100%;border:0;background:#fff}
+.modal-card.document-modal .document-shell{max-width:min(1760px,100%);width:100%;box-sizing:border-box}
+.document-editor-view{display:block}
+/* Belegeditor auf die ganze Fensterbreite: die Flaeche ist im maximierten
+   Fenster bereits randlos, eine zentrierte Hoechstbreite nahm den Feldern
+   (Position, Beschreibung, Einheit, Preis) Platz, den sie nicht brauchten.
+   Die Spaltenbreiten der Positionsraster bleiben unveraendert - nur die
+   Beschreibungsspalte wachst mit. */
+.document-form-surface{max-width:none;margin:0}
+.document-preview-pane{display:none;gap:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:22px;overflow:auto;width:100%;max-width:1280px;margin:0 auto}
+.document-shell.preview-mode .document-form-surface{display:none}
+.document-shell.preview-mode .document-preview-pane{display:grid}
+@media screen and (min-width:1181px){
+  .document-shell.split-view:not(.preview-mode) .document-editor-view{
+    display:grid;
+    grid-template-columns:minmax(0,3fr) minmax(0,2fr);
+    align-items:start;
+    gap:18px;
+  }
+  .document-shell.split-view:not(.preview-mode) .document-form-surface{min-width:0}
+  .document-shell.split-view:not(.preview-mode) .document-preview-pane{
+    display:grid;
+    position:sticky;
+    top:0;
+    width:100%;
+    min-width:0;
+    max-width:none;
+    max-height:calc(100vh - 155px);
+    margin:0;
+    padding:14px;
+  }
+  .document-shell.split-view:not(.preview-mode) .document-pdf-preview-paper{
+    width:100%;
+    max-width:870px;
+    min-height:auto;
+    padding:38px 42px;
+  }
+}
+.document-editor-actions{justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
+.document-action-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.document-action-right{margin-left:auto}
+.document-live-preview{display:grid;place-items:start center;overflow:auto;width:100%}
+.document-pdf-preview-paper{width:min(870px,100%);max-width:870px;min-height:1230px;background:#fff;color:#111827;border:1px solid #d5dce3;border-radius:10px;padding:58px 66px;box-shadow:0 14px 34px rgba(16,24,40,.18);line-height:1.48;color-scheme:light}
+.document-pdf-preview-paper *{color:inherit;box-sizing:border-box}
+.preview-sender{font-size:10px;color:#667085;border-bottom:1px solid #d0d5dd;padding-bottom:6px;margin-bottom:28px}
+.preview-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:24px}
+.preview-title-row h2{margin:0;font-size:23px;letter-spacing:.02em;text-transform:uppercase;color:#111827}
+.preview-title-row .preview-document-meta{display:grid;text-align:right;gap:4px;color:#344054;min-width:210px}
+.preview-address{display:grid;gap:5px;margin-bottom:22px;max-width:260px;min-height:54px}
+.preview-address b{font-size:13px;color:#111827}.preview-address span{color:#475467}
+.preview-text{white-space:pre-wrap;color:#344054;margin:0 0 18px}.preview-payment{margin-top:8px}.preview-footer{margin-top:20px;border-top:1px solid #eaecf0;padding-top:12px;font-size:11px;color:#667085;white-space:pre-wrap}
+.preview-items{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:11px}
+.preview-items th{background:#f2f4f7;color:#344054;border-bottom:1px solid #d0d5dd;text-align:left;padding:7px 6px;font-size:10px}
+.preview-items td{border-bottom:1px solid #eaecf0;padding:7px 6px;vertical-align:top;color:#111827}
+.preview-items .right{text-align:right}
+.preview-items th.right,
+.preview-items td.right{white-space:nowrap;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}
+.preview-totals{width:min(230px,100%);margin-left:auto;display:grid;gap:6px}
+.preview-totals div{display:flex;justify-content:space-between;gap:14px}.preview-totals div:last-of-type{font-size:14px;border-top:1px solid #d0d5dd;padding-top:7px}.preview-totals small{text-align:right;color:#667085}
+[data-theme="dark"] .document-form-surface{background:var(--panel);color:var(--text);border-color:var(--line);color-scheme:dark}
+[data-theme="dark"] .document-form-surface input,
+[data-theme="dark"] .document-form-surface select,
+[data-theme="dark"] .document-form-surface textarea{background:var(--field);color:var(--text);border-color:var(--line);color-scheme:dark}
+[data-theme="dark"] .document-form-surface input:disabled,
+[data-theme="dark"] .document-form-surface select:disabled,
+[data-theme="dark"] .document-form-surface textarea:disabled{background:var(--panel-alt);color:var(--muted)}
+[data-theme="dark"] .document-form-surface .line{background:var(--line)}
+[data-theme="dark"] .document-form-surface .button:not(.primary):not(.danger){background:var(--panel-alt);color:var(--text);border-color:var(--line)}
+[data-theme="dark"] .document-pdf-preview-paper{background:#fff;color:#111827;border-color:#d5dce3;color-scheme:light}
+@media screen and (max-width:1280px){
+  .document-preview-pane{max-height:none;max-width:1080px}
+  .document-pdf-preview-paper{width:min(760px,100%);max-width:760px;min-height:1075px;padding:50px 56px}
+}
+@media screen and (max-width:820px){
+  .document-live-preview{place-items:start stretch}
+  .document-live-preview>.document-pdf-preview-paper{width:100%;max-width:100%;min-height:0;padding:30px 24px}
+}
+@media(max-width:1180px){
+  .cards.finance-cards{grid-template-columns:repeat(2,minmax(300px,1fr))}
+}
+@media screen and (max-width:820px){
+  .cards.finance-cards,.archive-detail-metrics{grid-template-columns:1fr}
+  .finance-cards h3{white-space:normal}
+  .document-preview-pane{padding:14px}
+}
+[data-theme="dark"] .document-form-surface .warning-box,
+[data-theme="dark"] .document-form-surface .attachment-row{
+  background:var(--panel-alt);
+  border-color:var(--line);
+  color:var(--text);
+}
+[data-theme="dark"] .document-form-surface .attachment-row span{color:var(--muted)}
+[data-theme="dark"] .document-form-surface .warning-box b{color:var(--warning)}
+
+/* Modal titlebar actions: dialog buttons live in the titlebar instead of the footer. */
+.modal-header{
+  display:grid;
+  grid-template-columns:minmax(180px,1fr) auto minmax(52px,1fr);
+  align-items:center;
+  gap:14px;
+}
+.modal-header h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modal-header-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;min-width:0}
+.modal-header-actions:empty{display:none}
+.modal-header #modalClose{justify-self:end}
+.modal-header-action-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;margin:0}
+.button-inline-icon{display:inline-grid;place-items:center;min-width:18px;font-weight:800;line-height:1}
+.modal-body>.modal-actions{display:none}
+
+/* Document preview: larger preview, clean sender line above recipient and optional logo top right. */
+.preview-sender-block{display:grid;gap:3px;max-width:58%;font-size:11.5px;color:#344054;line-height:1.35}
+.preview-sender-block b{font-size:14px;color:#111827;margin-bottom:2px}
+.preview-sender-block span{color:#475467}
+.preview-sender-placeholder{color:#667085;border:1px dashed #d0d5dd;border-radius:8px;padding:10px 12px;background:#f9fafb}
+.preview-logo{margin-left:auto;display:flex;align-items:flex-start;justify-content:flex-end;min-width:96px;max-width:132px;max-height:42px}
+.preview-logo img{display:block;max-width:132px;max-height:42px;object-fit:contain}
+.preview-logo-placeholder{display:none}
+.preview-sender-line{font-size:9.5px;color:#667085;border-bottom:1px solid #d0d5dd;padding-bottom:6px;margin-bottom:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preview-sender{display:none}
+.preview-title-row{margin-bottom:22px}
+.preview-contact-block{display:grid;gap:2px;margin-top:8px;padding-top:8px;border-top:1px solid #eaecf0;color:#475467}
+.preview-contact-block span{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#667085}
+.preview-contact-block b{font-size:11px;color:#111827;font-weight:700}
+.preview-contact-block small{font-size:10px;color:#475467;line-height:1.35;white-space:pre-line}
+.preview-address{margin-bottom:24px}
+
+@media screen and (max-width:1280px){
+  .preview-logo img{max-width:120px;max-height:54px}
+}
+@media screen and (max-width:820px){
+  .modal-header{grid-template-columns:1fr auto;align-items:start}
+  .modal-header-actions{grid-column:1 / -1;order:3;justify-content:center;width:100%}
+  .modal-header h2{white-space:normal}
+  .preview-sender-block{max-width:none}
+  .preview-logo{justify-content:flex-end;min-width:0;max-width:100%}
+  .preview-logo img{max-width:116px;max-height:52px}
+}
+
+/* Document PDF preview: structured addresses, bottom footer and print/export safety. */
+.document-pdf-preview-paper{
+  display:flex;
+  flex-direction:column;
+}
+.purchase-pdf-preview-paper .preview-page-head{margin-bottom:0}
+.purchase-pdf-preview-paper .purchase-preview-window-zone{grid-template-columns:minmax(45mm,1fr) minmax(48mm,.7fr);min-height:32mm;padding-bottom:6mm}
+.purchase-pdf-preview-paper .preview-info-block{min-width:0}
+.purchase-pdf-preview-paper .preview-info-facts dd{overflow-wrap:anywhere}
+.purchase-pdf-preview-paper .preview-items{table-layout:fixed;margin-top:8mm}
+.purchase-pdf-preview-paper .preview-items th:nth-child(1){width:8mm}
+.purchase-pdf-preview-paper .preview-items th:nth-child(2){width:24mm}
+.purchase-pdf-preview-paper .preview-items th:nth-child(4){width:22mm}
+.purchase-pdf-preview-paper .preview-items th:nth-child(5){width:17mm}
+.purchase-pdf-preview-paper .preview-items th.preview-unit-price,
+.purchase-pdf-preview-paper .preview-items th.preview-line-total{width:26mm}
+.preview-items .preview-line-total,.preview-items .preview-unit-price{white-space:nowrap}
+.language-variant-panel{margin-top:14px;padding:14px;border:1px solid var(--border);border-radius:12px;background:color-mix(in srgb,var(--panel) 92%,var(--accent) 8%)}
+.language-variant-panel>summary{cursor:pointer;font-weight:700;color:var(--text)}
+.language-variant-panel[open]>summary{margin-bottom:12px}
+.language-variant-panel textarea{min-height:86px}
+/* Preset-Texte erhalten dieselben Feldabstaende und Hoehen wie die deutsche Variante. */
+#presetForm .language-variant-panel{min-width:0}
+#presetForm .language-variant-panel>p{margin:0 0 16px;line-height:1.5;overflow-wrap:anywhere}
+#presetForm .language-variant-panel>label{min-width:0}
+#presetForm .language-variant-panel>label+label{margin-top:16px}
+#presetForm .language-variant-panel textarea{box-sizing:border-box;width:100%;min-width:0;min-height:98px}
+.purchase-pdf-preview-paper .preview-items th.preview-tax{width:16mm}
+.purchase-pdf-preview-paper .preview-items td{overflow-wrap:anywhere}
+.purchase-pdf-preview-paper .preview-items td.right{overflow-wrap:normal}
+.purchase-pdf-preview-paper .purchase-preview-totals{margin-top:8mm;width:min(75mm,100%)}
+.purchase-pdf-preview-paper .preview-footer-columns{margin-top:auto;padding-top:12mm;break-inside:avoid}
+.purchase-pdf-preview-paper .preview-text.preview-payment{margin-top:8mm}
+.preview-sender-line{
+  display:grid;
+  gap:2px;
+  align-content:start;
+  align-items:start;
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  line-height:1.3;
+}
+.preview-sender-line span{display:block}
+.preview-address{
+  display:grid;
+  gap:4px;
+  align-content:start;
+  align-items:start;
+  max-width:330px;
+  min-height:74px;
+}
+.preview-address b,
+.preview-address span{display:block}
+.preview-footer{
+  margin-top:auto;
+}
+@media print{
+  @page{size:A4;margin:0}
+  body.print-document-preview,
+  body.print-document-preview *{
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+    color-adjust:exact!important;
+  }
+  body.print-document-preview .document-form-surface{display:none!important}
+  body.print-document-preview .document-preview-pane.no-print{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:#fff!important;
+    overflow:visible!important;
+  }
+  body.print-document-preview .document-preview-pane>.section-title-row{display:none!important}
+  body.print-document-preview .document-live-preview{
+    display:block!important;
+    width:100%!important;
+    overflow:visible!important;
+  }
+  body.print-document-preview .document-pdf-preview-paper{
+    width:210mm!important;
+    max-width:210mm!important;
+    min-height:297mm!important;
+    box-sizing:border-box!important;
+    margin:0 auto!important;
+    padding:14mm 16mm 16mm!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    background:#fff!important;
+    color:#111827!important;
+  }
+  body.print-document-preview .purchase-pdf-preview-paper{
+    display:flex!important;
+    width:210mm!important;
+    max-width:210mm!important;
+    min-height:297mm!important;
+    margin:0 auto!important;
+    padding:14mm 16mm 16mm!important;
+  }
+}
+
+@media print{
+  body.print-document-preview .preview-sender{
+    color:#667085!important;
+    border-bottom:.25mm solid #d0d5dd!important;
+  }
+  body.print-document-preview .preview-items{
+    border-collapse:collapse!important;
+  }
+  body.print-document-preview .preview-items th{
+    background:#f2f4f7!important;
+    color:#344054!important;
+    border-bottom:.25mm solid #98a2b3!important;
+  }
+  body.print-document-preview .preview-items td{
+    color:#111827!important;
+    border-bottom:.25mm solid #d0d5dd!important;
+  }
+  body.print-document-preview .preview-totals div:last-of-type,
+  body.print-document-preview .preview-footer,
+  body.print-document-preview .preview-footer-columns{
+    border-top:.25mm solid #d0d5dd!important;
+  }
+  body.print-document-preview .preview-footer,
+  body.print-document-preview .preview-footer-columns{
+    color:#667085!important;
+  }
+  body.print-document-preview .preview-footer-columns h4{
+    color:#475467!important;
+  }
+}
+
+/* Print/export must contain only the generated document preview, never the app behind the dialog. */
+@media print{
+  html, body{
+    margin:0!important;
+    padding:0!important;
+  }
+  body.print-document-preview{
+    background:#fff!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  body.print-document-preview #app{
+    display:none!important;
+  }
+  body.print-document-preview .modal:not(.hidden){
+    display:block!important;
+    position:static!important;
+    inset:auto!important;
+    width:auto!important;
+    height:auto!important;
+    min-height:0!important;
+    padding:0!important;
+    margin:0!important;
+    background:#fff!important;
+    overflow:visible!important;
+  }
+  body.print-document-preview .modal-card{
+    width:100%!important;
+    max-width:none!important;
+    max-height:none!important;
+    min-height:0!important;
+    padding:0!important;
+    margin:0!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    background:#fff!important;
+    overflow:visible!important;
+  }
+  body.print-document-preview .modal-header,
+  body.print-document-preview .modal-header-actions,
+  body.print-document-preview #modalClose{
+    display:none!important;
+  }
+  body.print-document-preview .modal-body{
+    display:block!important;
+    padding:0!important;
+    margin:0!important;
+    background:#fff!important;
+    overflow:visible!important;
+  }
+  body.print-document-preview .document-shell{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    background:#fff!important;
+    border:0!important;
+    overflow:visible!important;
+  }
+  body.print-document-preview .document-editor-view{
+    display:block!important;
+  }
+  body.print-document-preview .purchase-editor .document-form-surface{display:none!important}
+  body.print-document-preview .purchase-editor .document-preview-pane{display:block!important;width:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important}
+  body.print-document-preview .purchase-editor .document-live-preview{display:block!important;width:100%!important;overflow:visible!important}
+}
+
+.document-editor-feedback{
+  margin:10px 0 12px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--panel-alt);
+  color:var(--text);
+  font-weight:600;
+}
+.document-editor-feedback.hidden{display:none!important;}
+.document-editor-feedback.success{
+  border-color:rgba(34,197,94,.35);
+  background:rgba(34,197,94,.10);
+}
+.document-editor-feedback.error{
+  border-color:rgba(239,68,68,.45);
+  background:rgba(239,68,68,.10);
+}
+.document-editor-feedback.loading{
+  border-color:rgba(59,130,246,.35);
+  background:rgba(59,130,246,.10);
+}
+
+/* Preset footer layout and three-column invoice footer. */
+.footer-layout-card{
+  display:grid;
+  gap:14px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel-alt);
+}
+.footer-layout-card .section-title-row{
+  align-items:end;
+  gap:18px;
+}
+.footer-layout-card .section-title-row label{
+  min-width:220px;
+  margin:0;
+}
+.footer-columns-editor textarea{
+  min-height:118px;
+}
+.preview-footer-columns{
+  margin-top:auto;
+  border-top:1px solid #eaecf0;
+  padding-top:12px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:start;
+  align-content:start;
+  gap:14px;
+  font-size:10.5px;
+  color:#667085;
+}
+.preview-footer-columns section{
+  display:grid;
+  gap:4px;
+  min-width:0;
+  align-self:start;
+  align-content:start;
+  align-items:start;
+}
+.preview-footer-columns h4{
+  margin:0;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:#475467;
+}
+.preview-footer-columns p{
+  margin:0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+@media screen and (max-width:820px){
+  .footer-layout-card .section-title-row{display:grid;grid-template-columns:1fr}
+  .footer-layout-card .section-title-row label{min-width:0}
+}
+@media print{
+  /* Die Spaltenzahl liefert die Klasse cols-3 bzw. cols-4 aus der Vorschau. */
+  body.print-document-preview .preview-footer-columns{
+    display:grid!important;
+    align-items:start!important;
+    align-content:start!important;
+    gap:14px!important;
+    width:100%!important;
+  }
+}
+
+/* MeliUI: gemeinsame Spaltenköpfe aller Positionstabellen (Beleg, Auftrag, Einkauf). */
+.item-row-head,
+.purchase-item-head,
+.proposal-item-head,
+.order-item-head,
+.order-delivery-head,
+.purchase-item-head.purchase-price-head{
+  font-family:var(--font);
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.012em;
+  color:var(--text-strong);
+  opacity:.72;
+  text-transform:none;
+  -webkit-font-smoothing:antialiased;
+}
+.item-row-head span,
+.purchase-item-head span,
+.proposal-item-head span,
+.order-item-head span,
+.order-delivery-head span{
+  text-shadow:none;
+}
+
+/* Belegeditor: die Belegoberflaeche hat keine eigene Farbe, damit hinter der
+   Empfänger-Ueberschrift kein Balken entsteht und um den Editor kein heller
+   Rand bleibt - auch nicht im Darkmode. */
+.modal-card.document-modal .document-shell,
+.document-shell,
+[data-theme="dark"] .document-shell{
+  background:transparent;
+  border:0;
+  border-radius:0;
+  padding:0;
+  max-width:none;
+  width:100%;
+}
+.document-header-reference-row td{
+  padding-top:12px;
+}
+
+/* Zusaetzliche Lieferadressen im Unternehmensfenster. */
+.company-address-list{display:grid;gap:10px}
+.company-address-row{
+  display:grid;
+  grid-template-columns:minmax(150px,1.1fr) minmax(170px,1.2fr) minmax(200px,1.6fr) auto 44px;
+  grid-template-areas:
+    "label company street city-grid remove"
+    "country country default default remove";
+  gap:8px 12px;
+  align-items:end;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel);
+}
+.company-address-row>label:nth-child(1){grid-area:label}
+.company-address-row>label:nth-child(2){grid-area:company}
+.company-address-row>label:nth-child(3){grid-area:street}
+.company-address-city{grid-area:city-grid;display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:12px;align-items:end}
+.company-address-row>label:nth-child(5){grid-area:country}
+.company-address-row .company-address-default{grid-area:default;align-self:center}
+.company-address-row .company-address-remove{grid-area:remove;align-self:center;justify-self:end}
+.company-address-row input,.company-address-row select{width:100%;min-width:0}
+/* Textfelder duerfen die Spaltenbreite nutzen, Checkboxen/Radio-Schalter bleiben kompakt und sauber. */
+.company-address-row input[type="checkbox"],.company-address-row input[type="radio"]{width:18px!important;min-width:18px!important;height:18px!important;min-height:18px!important;flex:0 0 18px!important;accent-color:var(--accent)}
+.company-address-row .company-address-default{gap:8px;justify-self:end;white-space:nowrap}
+/* Das Land nutzt die erste Zeile, Standard und Loeschen stehen rechts. */
+.company-address-row .company-address-remove{align-self:end}
+@media(max-width:900px){
+  .company-address-row{grid-template-columns:1fr 1fr;grid-template-areas:"label company" "street street" "city-grid city-grid" "country default" "remove remove"}
+  .company-address-row .company-address-remove{justify-self:start}
+}
+
+/* Ansprechpartner des Kunden im Beleg. */
+.preview-customer-contact{
+  display:grid;
+  gap:2px;
+  align-content:start;
+  max-width:280px;
+  margin-top:14px;
+  padding-top:10px;
+  border-top:1px solid #eaecf0;
+  color:#475467;
+}
+.preview-customer-contact>span{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#667085}
+.preview-customer-contact b{font-size:11px;color:#111827;font-weight:700}
+.preview-customer-contact small{font-size:10px;color:#475467;line-height:1.35;white-space:pre-line}
+
+/* Adressbereich: gesammelte Checkboxen ueber den Zeilen; je Zeile das Dropdown
+   links und rechts daneben das nie deaktivierte Manuell-Feld (Ueberschreibung). */
+.document-address-stack{
+  display:grid;
+  gap:10px;
+  align-content:start;
+  min-width:0;
+}
+.document-address-toggles{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 16px;
+  align-items:center;
+}
+.document-address-toggles .check{font-size:12px;font-weight:700;line-height:18px}
+.document-address-row{
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:8px 10px;
+  min-width:0;
+  align-items:start;
+}
+.document-address-row select,
+.document-address-row textarea{width:100%;min-width:0}
+.document-address-row select:disabled{opacity:.65}
+.document-address-manual textarea{
+  min-height:56px;
+  resize:vertical;
+}
+.document-address-manual textarea::placeholder{color:var(--muted,#98a2b3)}
+.preview-delivery-address{
+  display:grid;
+  gap:1px;
+  align-content:start;
+  max-width:280px;
+  margin-top:8px;
+  color:#475467;
+}
+.preview-delivery-address>span:first-child{
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:#667085;
+  margin-bottom:1px;
+}
+
+/* Auftrag: Option "bereits ausgefuehrt" inkl. Beleg-Vorlauf (Startnummer/Anzahl). */
+.order-executed-section{
+  display:grid;
+  gap:10px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel-alt);
+}
+.order-executed-check{margin:0;align-items:flex-start}
+.order-executed-hint{margin:0;font-size:12px;line-height:1.4}
+.order-pre-doc-head,.order-pre-doc-row{
+  display:grid;
+  grid-template-columns:minmax(150px,1.1fr) 110px 90px minmax(170px,1.3fr) 44px;
+  gap:8px;
+  align-items:center;
+}
+.order-pre-doc-head{padding:0 2px;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.02em}
+.order-pre-doc-head>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.order-pre-doc-row{margin-top:8px}
+.order-pre-doc-row input,.order-pre-doc-row select{width:100%;min-width:0}
+.order-pre-doc-range{
+  font-size:12px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#addOrderPreDocument{width:100%;margin-top:10px}
+.status.executed-badge{color:#0b5c2e;background:#e7f6ec;border-color:#b6dfc4}
+[data-theme="dark"] .status.executed-badge,
+.dark .status.executed-badge{color:#8ce0ac;background:#12301d;border-color:#2c5c3d}
+@media(max-width:820px){
+  .order-pre-doc-head,.order-pre-doc-row{grid-template-columns:minmax(120px,1fr) 92px 72px minmax(120px,1fr) 40px;gap:6px}
+}
+/* Belegvorschau: Geschaeftsbrief-Layout (DIN 5008 Fensterumschlag). */
+
+/* Absenderblock im Geschaeftsbrief: kleine Zeilen direkt ueber der
+   Empfaengeranschrift, damit beides im Fensterumschlag sichtbar ist. */
+/* Briefkopf: Belegart links, Logo rechts. align-items:flex-start legt die
+   Oberkante des Logos auf die Hoehe der Belegueberschrift. Der Briefkopf
+   waechst mit dem Logo mit - der Platz ueber dem Logo ist reserviert, damit
+   es nichts ueberdeckt, und der Infoblock rueckt automatisch nach. */
+.preview-page-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10mm;
+  min-height:11mm;
+  margin-bottom:5mm;
+}
+.preview-page-head .preview-doc-title{
+  margin:0;
+  font-size:19px;
+  line-height:1.15;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  text-align:left;
+  color:#111827;
+}
+.preview-doc-number{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+/* Logo oben rechts im Briefkopf. */
+.preview-logo{margin:0;min-width:0;max-width:34mm;max-height:11mm;display:flex;justify-content:flex-end}
+.preview-logo img{display:block;max-width:34mm;max-height:11mm;object-fit:contain}
+
+/* Absenderangabe: eine Zeile Firmenname und Anschrift, darunter eine feine
+   Trennlinie. Die Zeile bricht bewusst nicht um, deshalb waechst die Linie
+   mit dem Text mit und ist nicht auf die 45mm der Anschrift begrenzt. */
+.preview-sender-block-inline{
+  /* Nur so breit wie der Text selbst, damit die Linie nicht ueber die ganze
+     Seite laeuft. Die Anschrift darunter ist 45mm breit, der Absender darf
+     darueber hinausragen - deshalb ist die Begrenzung fest in mm und nicht
+     relativ zur Spalte. */
+  width:max-content;
+  max-width:90mm;
+  display:grid;
+  gap:0;
+  /* DIREKT unter der Trennlinie beginnt die Empfaengeranschrift. Der grosse
+     Abstand von 8mm ist weg - das war Formular, nicht Brief. */
+  margin:0 0 2mm;
+  padding-bottom:1.5mm;
+  border-bottom:1px solid #d0d5dd;
+  font-size:9.5px;
+  line-height:1.4;
+  color:#344054;
+}
+.preview-sender-block-inline .preview-sender-line{
+  margin:0;
+  padding:0;
+  border:0;
+  font-size:9.5px;
+  line-height:1.4;
+  color:#344054;
+  /* Eine Zeile, immer. Die Trennlinie waechst mit. */
+  white-space:nowrap;
+}
+
+/* Anschriftfeld und Infoblock stehen nebeneinander und beginnen oben
+   gleichauf. Links steht der Absender mit Trennlinie und darunter die
+   Empfaengeranschrift, rechts die Kopfdaten - die Belegnummer sitzt damit auf
+   der Hoehe der Absenderadresse. */
+.preview-window-zone{
+  display:grid;
+  grid-template-columns:45mm 1fr;
+  /* Nur seitlicher Abstand zwischen Anschrift und Infoblock. */
+  column-gap:10mm;
+  row-gap:0;
+  align-items:start;
+  align-content:start;
+  margin-top:2mm;
+  min-height:27mm;
+  padding-bottom:10px;
+}
+/* Linke Spalte: Absender ueber Empfaengeranschrift und Lieferadresse. */
+.preview-window-left{display:grid;align-content:start;justify-items:start}
+.preview-window-zone .preview-address{
+  max-width:45mm;
+  min-height:0;
+  gap:2px;
+  margin-bottom:0;
+  font-size:11px;
+  line-height:1.35;
+}  .preview-window-zone .preview-address b{font-size:11px;font-weight:700}
+  .preview-window-zone .preview-address span{font-size:11px;color:#344054}
+  .preview-window-zone .preview-buyer-address{
+    max-width:45mm;
+    margin-top:8px;
+    min-height:0;
+    gap:2px;
+    font-size:10px;
+    line-height:1.3;
+    color:var(--muted);
+  }
+  .preview-window-zone .preview-buyer-address b{font-size:10px;font-weight:700;color:var(--text-strong)}
+  .preview-window-zone .preview-buyer-address span{font-size:10px;color:var(--muted)}
+  .preview-window-zone .preview-buyer-address > span:first-child{font-style:italic}
+  
+  /* Adress-Stack im PDF-Brieffenster: Hauptadresse, optionale Auftraggeber- und Lieferadresse untereinander. */
+  .preview-address-stack{display:grid;gap:6px;align-content:start;justify-items:start}
+  
+  /* Smart-Select Overlay: readonly Input + Suchfeld + Liste + optional Hinzufügen. */
+  .smart-select-input{
+    appearance:none;
+    background-color:var(--field);
+    background-image:linear-gradient(45deg,transparent 50%,var(--icon) 50%),linear-gradient(135deg,var(--icon) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 52%,calc(100% - 12px) 52%;
+    background-size:6px 6px,6px 6px;
+    background-repeat:no-repeat;
+    border:1px solid var(--line);
+    border-radius:7px;
+    padding:10px 38px 10px 12px;
+    font-size:15px;
+    font-weight:400;
+    color:var(--text);
+    width:100%;
+    cursor:pointer;
+    height:44px;
+    min-height:44px;
+    line-height:20px;
+  }
+  .smart-select-holder{display:block;position:relative;min-width:0;width:100%}
+  .smart-select-native-hidden{position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;min-height:0!important;opacity:0!important;pointer-events:none!important}
+  .smart-select-input:hover:not(:disabled){ border-color:var(--accent); }
+  .smart-select-input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(47,128,237,.16); }
+  .smart-select-overlay{
+    position:fixed;
+    z-index:8000;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius-large);
+    box-shadow:0 8px 28px rgba(16,24,40,.22), 0 2px 6px rgba(16,24,40,.10);
+    overflow:hidden;
+  }
+  .smart-select-backdrop{
+    position:absolute;
+    inset:0;
+    background:rgba(16,24,40,.32);
+    pointer-events:auto;
+  }
+  .smart-select-panel{
+    position:relative;
+    background:var(--panel);
+    color:var(--text);
+    min-width:260px;
+    max-width:420px;
+    box-sizing:border-box;
+  }
+  .smart-select-panel.loading .smart-select-list{opacity:.5;pointer-events:none}
+  .smart-select-input-line{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line-soft);background:var(--panel-alt)}
+  .smart-select-search{
+    flex:1;
+    border:1px solid var(--line);
+    border-radius:7px;
+    background:var(--field);
+    font-size:15px;
+    color:var(--text);
+    padding:9px 12px;
+    outline:none;
+    min-width:0;
+    height:40px;
+    min-height:40px;
+  }
+  .smart-select-search::placeholder{color:#9aa5b4}
+  .smart-select-clear{
+    border:none;
+    background:transparent;
+    color:#9aa5b4;
+    cursor:pointer;
+    font-size:18px;
+    line-height:1;
+    padding:0 0 0 4px;
+  }
+  .smart-select-clear:hover{color:var(--text)}
+  .smart-select-list{
+    overflow-y:auto;
+    max-height:240px;
+  }
+  .smart-select-option{
+    padding:8px 12px;
+    cursor:pointer;
+    border-bottom:1px solid var(--line-soft);
+    font-size:13px;
+    line-height:1.4;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .smart-select-option:last-child{border-bottom:none}
+  .smart-select-option:hover,.smart-select-option.selected{
+    background:var(--hover);
+    color:var(--text-strong);
+  }
+  .smart-select-option.selected{font-weight:600}
+  .smart-select-add{
+    border-top:1px solid var(--line-soft);
+    color:var(--accent);
+    font-weight:600;
+  }
+  .smart-select-add:hover{background:var(--hover);color:var(--accent-hover)}
+  .smart-select-empty{padding:12px;text-align:center;color:#9aa5b4;font-size:13px}
+  .smart-select-empty b{color:var(--text-strong);font-weight:600}
+  .smart-select-clear-link{display:block;padding:8px 12px;color:var(--accent);font-size:13px;text-decoration:underline;cursor:pointer}
+  .smart-select-clear-link:hover{color:var(--accent-hover)}
+  
+  /* Rechter Infoblock: Logo, Belegnummer, Datum, Referenz, Faelligkeit,
+   optionale Kundennummer, Ansprechpartner beider Seiten und abweichende
+   Lieferadresse. Die Belegart steht links ueber der Tabelle. */
+.preview-info-block{
+  display:grid;
+  gap:8px;
+  align-content:start;
+  justify-items:end;
+  min-width:0;
+  text-align:right;
+  font-size:11px;
+  line-height:1.35;
+  color:#344054;
+}
+/* Belegart ueber den Kopfdaten im rechten Infoblock. */
+.preview-doc-title{
+  margin:0 0 6px;
+  font-size:19px;
+  line-height:1.15;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  color:#111827;
+  text-align:right;
+}
+.preview-info-facts{
+  display:grid;
+  gap:1px;
+  margin:0;
+}
+.preview-info-facts>div{display:flex;justify-content:flex-end;gap:8px}
+.preview-info-facts dt{color:#667085;margin:0}
+.preview-info-facts dd{margin:0;color:#111827;font-weight:600}
+.preview-info-contacts{
+  display:grid;
+  gap:1px;
+  margin-top:4px;
+  padding-top:6px;
+  border-top:1px solid #eaecf0;
+  min-width:0;
+}
+.preview-info-contacts h4{
+  margin:0 0 2px;
+  font-size:9px;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:#667085;
+}
+.preview-info-block .preview-customer-contact,
+.preview-info-block .preview-contact-block{
+  display:grid;
+  gap:1px;
+  margin:0;
+  padding:0;
+  border:0;
+  text-align:right;
+  min-width:0;
+}
+.preview-info-block .preview-customer-contact>span,
+.preview-info-block .preview-contact-block>span{
+  display:none;
+}
+.preview-info-block .preview-customer-contact b,
+.preview-info-block .preview-contact-block b{font-size:11px;font-weight:700;color:#111827}
+.preview-info-block .preview-customer-contact small,
+.preview-info-block .preview-contact-block small{font-size:11px;line-height:1.3;color:#475467;white-space:pre-line}
+.preview-contact-details{display:grid;gap:1px;min-width:0}
+.preview-contact-details>span{display:block;white-space:nowrap}
+/* Abweichende Lieferadresse steht im Fensterfeld direkt unter der
+   Rechnungsadresse: beide Adressen werden linksbuendig gedruckt. */
+.preview-window-left .preview-delivery-address{
+  display:grid;
+  gap:1px;
+  align-content:start;
+  justify-items:start;
+  /* Deutlich unterhalb des Anschriftfelds: liegt damit ausserhalb des
+     Brieffensters und ist beim Falten nicht sichtbar. */
+  margin-top:4mm;
+  font-size:11px;
+  line-height:1.35;
+  text-align:left;
+  color:#344054;
+}
+.preview-window-left .preview-delivery-address>span:first-child{
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:#667085;
+  margin-bottom:1px;
+}
+.preview-window-left .preview-delivery-address b{font-size:11px;font-weight:700;color:#111827}
+
+/* Fussbereich: 3 oder 4 Spalten, je nach belegter Spalte. */
+.preview-footer-columns.cols-1{grid-template-columns:minmax(0,1fr)}
+.preview-footer-columns.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.preview-footer-columns.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.preview-footer-columns.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Platzhalter nur in der Bearbeitungsvorschau, nie im Ausdruck. */
+.preview-placeholder{color:#98a2b3}
+
+@media print{
+  body.print-document-preview .preview-placeholder{display:none!important}
+  /* Seitenrand 14mm + 31mm = Hoehenlinie der Anschrift bei 45mm. */
+  body.print-document-preview .preview-window-zone{margin-top:2mm;min-height:27mm}
+  body.print-document-preview .preview-footer-columns.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+
+/* Druckzentrum: kompakte, einheitliche Mehrfachauswahl der Belegtypen. */
+.print-center-card .print-type-choices { display:flex; flex-flow:row wrap; align-items:center; gap:10px 20px; margin:8px 0 14px; }
+.print-center-card .print-type-choice { display:inline-flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:7px; width:auto; min-width:0; margin:0; padding:0; white-space:nowrap; font-size:inherit; font-weight:400; cursor:pointer; }
+.print-center-card .print-type-choice input[type="checkbox"] { display:inline-block; flex:0 0 auto; width:17px; height:17px; margin:0; vertical-align:middle; }
+.print-center-card .print-type-choice span { display:inline; margin:0; font:inherit; }
+.print-center-card .print-types-label { margin:0; font-weight:600; }
+
+/* Purchase reference facts belong to the right-hand column, matching invoices. */
+.purchase-pdf-preview-paper .purchase-preview-window-zone{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.purchase-pdf-preview-paper .purchase-preview-info{justify-self:end;justify-items:end;text-align:right}
+.purchase-pdf-preview-paper .purchase-preview-info .preview-info-facts>div{justify-content:flex-end}
+
+/* Druckzentrum: MeliUI Icon-Aktionen statt Standard-HTML-Buttons. */
+.print-center-table .print-status-icon-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:34px;padding:0;border:1px solid var(--border-color,#414951);
+  border-radius:8px;background:var(--surface-raised,#272b30);color:var(--text-color,#f2f4f7);
+  cursor:pointer;vertical-align:middle;
+}
+.print-center-table .print-status-icon-button svg{width:17px;height:17px}
+.print-center-table .print-status-icon-button:hover{border-color:#2F80ED;color:#2F80ED}
+.print-center-table .print-status-icon-button:focus-visible{outline:2px solid #2F80ED;outline-offset:2px}
+.print-center-table .print-status-icon-button:disabled{opacity:.45;cursor:wait}
+
+/* Belegvorschau für den PDF-Export unsichtbar rendern, ohne Layoutmessung zu verhindern. */
+#modal.print-export-capture { opacity:0 !important; pointer-events:none !important; }
+
+/* Druckstatus: kompakte Aktion mit eindeutigem Einwort-Label. */
+.print-center-table .print-status-icon-button{width:auto;min-width:104px;padding:0 10px;gap:8px;white-space:nowrap;font:inherit;font-size:13px}
+.print-center-table .print-status-action-label{font-weight:500}
+
+/* One-time text preset selection in the document editor. */
+.document-template-picker {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: .15rem 0 .85rem;
+  min-width: 0;
+}
+.document-template-picker select {
+  flex: 1 1 13rem;
+  min-width: 0;
+  max-width: 26rem;
+}
+.document-template-picker .button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.document-conditions-editor .document-template-picker {
+  align-self: start;
+}
+@media (max-width: 600px) {
+  .document-template-picker { flex-wrap: wrap; }
+}
+
+/* Template controls belong below their field, not in a neighboring grid column. */
+.document-conditions-editor .document-template-picker {grid-column:1 / -1; width:100%; align-self:stretch; margin-top:0;}
+.document-conditions-editor.two-columns > .document-template-picker {grid-column:1 / -1;}
+.document-template-picker {display:flex; flex-wrap:nowrap; align-items:stretch; max-width:100%; margin:.35rem 0 .9rem;}
+.document-template-picker select {flex:1 1 auto; min-width:0; max-width:none;}
+.document-template-picker .button {flex:0 0 auto;}
+
+/* Payment preset is controlled by the conditions override checkbox. */
+.document-conditions-editor .document-template-picker[data-template-field="payment_text"] {grid-column:1 / -1; margin-top:0; margin-bottom:1rem;}
+.document-template-picker[data-template-field="payment_text"] select {width:100%; max-width:100%;}
+
+/* Unified conditions layout: payment, discount, delivery; template below first two. */
+.document-conditions-editor.condition-three-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
+  align-items: start;
+}
+.document-conditions-editor.condition-three-columns > label { min-width: 0; }
+.document-conditions-editor.condition-three-columns > .condition-payment { grid-column: 1; grid-row: 1; }
+.document-conditions-editor.condition-three-columns > .condition-skonto { grid-column: 2; grid-row: 1; }
+.document-conditions-editor.condition-three-columns > .condition-delivery { grid-column: 3; grid-row: 1; }
+.document-conditions-editor.condition-three-columns > .document-template-picker[data-template-field="payment_text"] {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  width: 100%;
+  margin: 0 0 1rem;
+}
+@media (max-width: 900px) {
+  .document-conditions-editor.condition-three-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .document-conditions-editor.condition-three-columns > .condition-delivery { grid-column: 1 / -1; grid-row: 3; }
+}
+@media (max-width: 600px) {
+  .document-conditions-editor.condition-three-columns { grid-template-columns: minmax(0, 1fr); }
+  .document-conditions-editor.condition-three-columns > .condition-payment { grid-column: 1; grid-row: 1; }
+  .document-conditions-editor.condition-three-columns > .condition-skonto { grid-column: 1; grid-row: 2; }
+  .document-conditions-editor.condition-three-columns > .document-template-picker[data-template-field="payment_text"] { grid-column: 1; grid-row: 3; }
+  .document-conditions-editor.condition-three-columns > .condition-delivery { grid-column: 1; grid-row: 4; }
+}
+
+/* Faelligkeit und Skonto gehoeren zur selben Finanzkonditionen-Gruppe. */
+.document-financial-settings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:12px 16px;margin:14px 0 12px;}
+.document-financial-settings .document-due-override {grid-column:1;min-width:0;}
+.document-financial-settings .document-discount-override {grid-column:2;align-self:end;}
+.document-financial-settings .document-terms-grid {grid-column:2;min-width:0;margin:0;}
+@media(max-width:750px){.document-financial-settings{grid-template-columns:1fr}.document-financial-settings .document-due-override,.document-financial-settings .document-discount-override,.document-financial-settings .document-terms-grid{grid-column:1}}
+
+/* --- Compact document editor layout refresh --- */
+.document-header-shell{
+  display:grid;
+  gap:14px;
+  margin-bottom:18px;
+}
+.document-editor-headline{
+  display:flex;
+  justify-content:flex-end;
+  align-items:flex-start;
+}
+.document-editor-kicker{
+  display:block;
+  margin:0 0 4px;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:right;
+}
+.document-editor-title{
+  margin:0;
+  font-size:31px;
+  line-height:1.05;
+  font-weight:800;
+  color:var(--text-strong);
+  text-align:right;
+}
+.document-editor-header-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(320px,.95fr);
+  gap:16px;
+  align-items:start;
+}
+.document-header-panel{
+  display:grid;
+  gap:12px;
+  min-width:0;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--panel-alt);
+}
+.document-header-section-title{
+  margin:0;
+  font-size:18px;
+  font-weight:700;
+  line-height:1.2;
+  color:var(--text-strong);
+}
+.document-header-company-field,
+.document-header-meta-grid > label,
+.document-header-meta-grid > div,
+.document-address-row > label{
+  min-width:0;
+}
+.document-header-company-field,
+.document-header-meta-grid > label{
+  display:grid;
+  gap:6px;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.2;
+}
+.document-header-company-field select,
+.document-header-meta-grid input,
+.document-header-meta-grid select{
+  width:100%;
+  min-width:0;
+}
+.document-header-meta-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px 14px;
+  align-items:start;
+}
+.document-header-meta-grid .document-number-field,
+.document-header-meta-grid .document-due-override,
+.document-header-meta-grid .credit-source-reference{
+  min-width:0;
+}
+.document-header-meta-grid .document-due-override{
+  display:grid;
+  gap:8px;
+  grid-column:1 / -1;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:rgba(255,255,255,.02);
+}
+.document-header-meta-grid .document-due-override > label:last-child{
+  display:grid;
+  gap:6px;
+  margin:0;
+  font-size:14px;
+  font-weight:600;
+}
+.document-header-meta-grid .document-due-override input[type="date"]{width:100%;}
+.document-address-stack{
+  display:grid;
+  gap:12px;
+}
+.document-address-toggles{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  align-items:center;
+  padding:2px 0;
+}
+.document-address-toggles .check{
+  margin:0;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.25;
+}
+.document-address-row{
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(180px,.9fr);
+  gap:10px 12px;
+  align-items:end;
+}
+.document-address-row label{
+  display:grid;
+  gap:6px;
+  margin:0;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.2;
+}
+.document-address-row select,
+.document-address-row input{
+  width:100%;
+  min-width:0;
+}
+.document-address-row textarea.hidden{display:none !important;}
+.document-conditions-shell{
+  display:grid;
+  gap:12px;
+}
+.document-payment-template-slot{
+  display:block;
+}
+.document-payment-template-slot .document-template-picker{
+  margin:0;
+}
+.document-conditions-editor.condition-three-columns{
+  gap:14px 16px;
+}
+.document-conditions-editor.condition-three-columns > label{
+  display:grid;
+  gap:6px;
+  font-size:14px;
+  font-weight:600;
+}
+.document-conditions-editor textarea{
+  min-height:104px;
+}
+.document-financial-settings{
+  display:grid;
+  grid-template-columns:minmax(220px,.95fr) minmax(0,1.35fr);
+  gap:12px 16px;
+  align-items:start;
+  margin:14px 0 12px;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--panel-alt);
+}
+.document-financial-settings .document-due-override,
+.document-financial-settings .document-discount-override{
+  margin:0;
+}
+.document-financial-settings .document-due-override{
+  grid-column:1;
+  align-self:start;
+}
+.document-financial-settings .document-discount-override{
+  grid-column:2;
+  align-self:start;
+}
+.document-financial-settings .document-terms-grid{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:minmax(210px,1.1fr) minmax(140px,.8fr) minmax(210px,1.1fr);
+  gap:12px 16px;
+  margin:0;
+}
+.document-financial-settings .document-template-picker[data-template-field="payment_text"]{
+  grid-column:1 / span 2;
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+.document-financial-settings .document-template-picker[data-template-field="payment_text"] select{
+  max-width:none;
+}
+.document-financial-settings .document-terms-grid label{
+  display:grid;
+  gap:6px;
+  margin:0;
+  font-size:14px;
+  font-weight:600;
+}
+.document-financial-settings .document-terms-grid input{
+  width:100%;
+  min-width:0;
+}
+@media (max-width: 1180px){
+  .document-editor-header-grid{grid-template-columns:minmax(0,1fr);}
+  .document-editor-headline{justify-content:flex-start;}
+  .document-editor-kicker,.document-editor-title{text-align:left;}
+  .document-financial-settings{grid-template-columns:minmax(0,1fr);}
+  .document-financial-settings .document-due-override,
+  .document-financial-settings .document-discount-override,
+  .document-financial-settings .document-template-picker[data-template-field="payment_text"]{grid-column:1;}
+  .document-financial-settings .document-terms-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width: 820px){
+  .document-header-meta-grid{grid-template-columns:minmax(0,1fr);}
+  .document-address-row{grid-template-columns:minmax(0,1fr);}
+  .document-financial-settings .document-terms-grid{grid-template-columns:minmax(0,1fr);}
+}
+
+/* Zahlungs-/Skontobereich: klare Gruppen statt verstreuter Checkboxen und Felder.
+   Nur Belegeditor, keine Auswirkungen auf die PDF-Vorschau. */
+.document-financial-settings{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  align-items:stretch;
+  margin:10px 0 14px;
+  padding:14px;
+}
+.document-financial-card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  gap:14px;
+  min-width:0;
+  align-items:stretch;
+}
+.document-financial-card{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-width:0;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel);
+}
+.document-financial-card .document-due-override,
+.document-financial-card .document-discount-override,
+.document-financial-card .document-terms-grid{
+  grid-column:auto;
+  margin:0;
+  min-width:0;
+}
+.document-financial-customer-discount label{max-width:240px}
+.document-financial-customer-discount input{width:100%}
+.document-financial-customer-discount .field-hint{margin:0}
+.document-additional-info textarea{min-height:88px;resize:vertical}
+.document-financial-card .document-due-override{
+  display:grid;
+  gap:12px;
+  align-content:start;
+}
+.document-financial-card .document-discount-override{
+  display:flex;
+  align-items:center;
+  min-height:22px;
+}
+.document-financial-card .document-due-override > .check,
+.document-financial-card .document-discount-override{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0;
+  font-size:14px;
+  font-weight:700;
+  line-height:20px;
+}
+.document-financial-card .document-due-override > .check input[type="checkbox"],
+.document-financial-card .document-discount-override input[type="checkbox"]{
+  flex:0 0 auto;
+  width:17px;
+  height:17px;
+  min-height:0;
+  margin:0;
+}
+.document-financial-card .document-due-override > label:last-child,
+.document-financial-card .document-terms-grid > label{
+  display:grid;
+  gap:6px;
+  margin:0;
+  font-size:14px;
+  font-weight:600;
+}
+.document-financial-card .document-due-override input[type="date"],
+.document-financial-card .document-terms-grid input{
+  width:100%;
+  min-width:0;
+}
+.document-financial-card .document-terms-grid{
+  display:grid;
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:12px;
+  align-items:start;
+}
+.document-financial-template-row{
+  display:grid;
+  grid-template-columns:125px minmax(0,1fr);
+  align-items:center;
+  gap:10px 14px;
+  min-width:0;
+  padding:0 2px;
+}
+.document-financial-template-label{
+  margin:0;
+  font-size:14px;
+  font-weight:600;
+}
+.document-financial-settings .document-financial-template-row .document-template-picker[data-template-field="payment_text"]{
+  display:block;
+  grid-column:auto;
+  width:100%;
+  min-width:0;
+  margin:0;
+}
+.document-financial-template-row .document-template-picker select{
+  display:block;
+  width:100%;
+  max-width:none;
+  min-width:0;
+}
+.document-conditions-shell{
+  gap:11px;
+  margin:4px 0 18px;
+}
+.document-conditions-shell > .document-condition-override{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0 0 2px;
+  line-height:20px;
+  font-size:14px;
+  font-weight:700;
+}
+.document-conditions-shell > .document-condition-override input[type="checkbox"]{
+  flex:0 0 auto;
+  width:17px;
+  height:17px;
+  min-height:0;
+  margin:0;
+}
+.document-conditions-shell .document-conditions-editor.condition-three-columns{
+  gap:12px 14px;
+}
+.document-conditions-shell .document-conditions-editor.condition-delivery-only{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+}
+.document-conditions-editor.condition-delivery-only > .condition-delivery{
+  display:grid;
+  grid-column:1 / -1;
+  grid-row:1;
+  min-width:0;
+  gap:6px;
+  font-size:14px;
+  font-weight:600;
+}
+.document-conditions-editor.condition-delivery-only textarea{width:100%;}
+@media(max-width:900px){
+  .document-financial-card-grid{grid-template-columns:minmax(0,1fr);}
+}
+@media(max-width:600px){
+  .document-financial-settings{padding:10px;}
+  .document-financial-card{padding:12px;}
+  .document-financial-template-row{grid-template-columns:minmax(0,1fr);gap:5px;}
+  .document-financial-card .document-terms-grid{grid-template-columns:minmax(0,1fr);}
+}
+
+.document-pdf-preview-paper .preview-source-reference {
+  margin:2mm 0 1.5mm;
+  color:#344054;
+}
+.document-pdf-preview-paper .preview-source-reference b {font-weight:700;}
+/* Lieferscheinbezug im Editor direkt vor den Belegpositionen. */
+.document-invoice-source {display:flex;align-items:end;gap:12px;margin:12px 0 8px;flex-wrap:wrap;}
+.document-invoice-source > label {flex:1 1 360px;max-width:570px;display:grid;gap:6px;min-width:0;}
+.document-invoice-source select {width:100%;min-width:0;}
+.document-invoice-source > .muted {flex:1 1 230px;font-size:12px;line-height:1.4;padding-bottom:7px;}
+@media(max-width:700px){.document-invoice-source {align-items:stretch;}.document-invoice-source > label {flex-basis:100%;}}
+
+/* Einheitlicher 125%-Schriftsatz ausschliesslich auf den Beleg-PDF-Seiten.
+   Fliesstext, Positionen und Summen nutzen dieselbe Lesegroesse;
+   nur der Belegtitel bleibt bewusst groesser. */
+.document-pdf-preview-paper .preview-doc-title{
+  font-size:23.75px;
+}
+.document-pdf-preview-paper,
+.document-pdf-preview-paper .preview-text,
+.document-pdf-preview-paper .preview-text.preview-condition,
+.document-pdf-preview-paper .preview-payment,
+.document-pdf-preview-paper .preview-source-reference,
+.document-pdf-preview-paper .preview-items,
+.document-pdf-preview-paper .preview-items td,
+.document-pdf-preview-paper .preview-items th,
+.document-pdf-preview-paper .preview-totals,
+.document-pdf-preview-paper .preview-totals div,
+.document-pdf-preview-paper .preview-totals div:last-of-type,
+.document-pdf-preview-paper .preview-totals small,
+.document-pdf-preview-paper .preview-info-block,
+.document-pdf-preview-paper .preview-info-facts,
+.document-pdf-preview-paper .preview-address,
+.document-pdf-preview-paper .preview-address b,
+.document-pdf-preview-paper .preview-address span,
+.document-pdf-preview-paper .preview-window-zone .preview-address,
+.document-pdf-preview-paper .preview-window-zone .preview-address b,
+.document-pdf-preview-paper .preview-window-zone .preview-address span,
+.document-pdf-preview-paper .preview-window-left .preview-delivery-address,
+.document-pdf-preview-paper .preview-window-left .preview-delivery-address b,
+.document-pdf-preview-paper .preview-info-block .preview-contact-block b,
+.document-pdf-preview-paper .preview-info-block .preview-contact-block small,
+.document-pdf-preview-paper .preview-info-block .preview-customer-contact b,
+.document-pdf-preview-paper .preview-info-block .preview-customer-contact small{
+  font-size:13.75px;
+  line-height:1.4;
+}
+.document-pdf-preview-paper .preview-items th{
+  font-size:13px;
+  font-weight:700;
+}
+.document-pdf-preview-paper .preview-totals{
+  width:min(250px,100%);
+}
+.document-pdf-preview-paper .preview-totals div:last-of-type{
+  font-size:14px;
+  font-weight:700;
+}
+.document-pdf-preview-paper .preview-text.preview-condition{
+  margin-top:4mm;
+  margin-bottom:0;
+}
+.document-pdf-preview-paper .preview-text.preview-condition + .preview-text.preview-condition{
+  margin-top:2mm;
+}
+.document-pdf-preview-paper .preview-footer,
+.document-pdf-preview-paper .preview-footer-columns,
+.document-pdf-preview-paper .preview-footer-columns p{
+  font-size:12.75px;
+  line-height:1.35;
+}
+.document-pdf-preview-paper .preview-footer-columns h4,
+.document-pdf-preview-paper .preview-info-contacts h4,
+.document-pdf-preview-paper .preview-window-left .preview-delivery-address > span:first-child{
+  font-size:12px;
+}
+.document-pdf-preview-paper .preview-sender-line,
+.document-pdf-preview-paper .preview-sender-block-inline .preview-sender-line{
+  font-size:12px;
+}
+.document-pdf-preview-paper .preview-doc-title{
+  font-size:23.75px;
+}
+
+/* Bestellungen verwenden dieselbe kompakte Belegkopf-Struktur wie Rechnungen. */
+.purchase-editor .purchase-header-shell{display:grid;gap:14px;margin-bottom:18px}
+.purchase-editor .purchase-recipient-panel,
+.purchase-editor .purchase-meta-panel{align-content:start}
+.purchase-editor .purchase-address-fields{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:12px;align-items:end}
+.purchase-editor .purchase-address-fields label{display:grid;gap:6px;min-width:0;margin:0;font-size:14px;font-weight:600;line-height:1.2}
+.purchase-editor .purchase-address-fields select,
+.purchase-editor .purchase-address-fields input{width:100%;min-width:0}
+.purchase-editor .purchase-meta-panel .document-header-meta-grid{gap:12px 14px}
+.purchase-editor .purchase-meta-panel .document-header-meta-grid>label{min-width:0}
+.purchase-editor .purchase-condition-shell{margin:14px 0 18px}
+.purchase-editor .purchase-condition-shell .document-condition-override{display:flex;align-items:center;gap:9px;margin:0}
+.purchase-editor .purchase-condition-shell .document-condition-override input[type="checkbox"]{width:17px;height:17px;min-height:0;margin:0}
+.purchase-editor .purchase-template-row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;align-items:center;max-width:calc(66.6667% - 5px)}
+.purchase-editor .purchase-template-row .document-template-picker{width:100%;min-width:0;margin:0}
+.purchase-editor .purchase-template-row .document-template-picker select{width:100%;max-width:none;min-width:0}
+.purchase-pdf-preview-paper .purchase-preview-info .preview-info-contacts{width:100%;min-width:0;justify-items:end;text-align:right}
+.purchase-pdf-preview-paper .purchase-preview-info .preview-customer-contact,
+.purchase-pdf-preview-paper .purchase-preview-info .preview-contact-block{justify-items:end;text-align:right}
+@media(max-width:1180px){
+  .purchase-editor .purchase-template-row{max-width:none}
+}
+@media(max-width:740px){
+  .purchase-editor .purchase-address-fields{grid-template-columns:minmax(0,1fr)}
+  .purchase-editor .purchase-template-row{grid-template-columns:minmax(0,1fr);gap:6px}
+}
+/* Die Fusszeile soll beim Drucken nicht abgeschnitten werden oder auf eine
+   scheinbar leere Folgeseite geraten. PDF-Seiten haben subpixelgenaue Hoehen. */
+@media print{
+  body.print-document-preview .document-pdf-preview-paper,
+  body.print-document-preview .purchase-pdf-preview-paper{
+    min-height:296mm!important;
+  }
+  body.print-document-preview .preview-footer,
+  body.print-document-preview .preview-footer-columns{
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+}
+.purchase-receive-meta{display:grid;grid-template-columns:minmax(240px,1fr) auto auto;gap:18px;align-items:end;margin:18px 0 22px;padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--surface-soft,#f8fafc)}
+.purchase-receive-meta .check{min-height:42px;display:flex;align-items:center;gap:9px}
+.purchase-receipt-history{display:grid;gap:10px}
+.purchase-receipt-entry{display:grid;grid-template-columns:minmax(180px,1fr) auto auto;gap:8px 16px;align-items:center;padding:12px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface-soft,#f8fafc)}
+.purchase-receipt-entry small{grid-column:1/-1;color:var(--muted)}
+.order-contract-link{align-items:stretch;background:var(--panel);border-color:var(--line)}
+.order-contract-action{display:flex;align-items:center;gap:14px;min-width:0}
+.order-contract-action .muted{margin:0;line-height:1.35}
+.linked-contract-item-row{box-shadow:inset 3px 0 0 var(--accent,#2563eb)}
+@media(max-width:900px){.purchase-receive-meta{grid-template-columns:1fr}.order-contract-action{align-items:flex-start;flex-direction:column}.purchase-receipt-entry{grid-template-columns:1fr}}
+
+/* Einheitliche moderne Editoren für Aufträge und Produkte. */
+.order-editor.document-shell,.product-editor.document-shell{max-width:none;width:100%;box-sizing:border-box}
+.order-editor .document-form-surface,.product-editor .document-form-surface{min-height:0;align-content:start}
+.order-editor-header{margin-bottom:2px}
+.order-editor .order-reference-field{grid-column:span 2}
+.order-contract-dates,.order-contract-link,.order-executed-section,.order-positions-section{margin:0}
+.order-editor .order-executed-check{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel-alt)}
+.order-editor .order-executed-check input{width:17px;height:17px;min-height:0}
+.order-editor .order-item-row{padding:8px;border:1px solid var(--line-soft);border-radius:8px;background:var(--panel-alt)}
+.order-editor .order-item-head{padding:0 10px}
+.product-editor .product-commercial-section{gap:16px}
+.product-editor .product-values-grid{grid-template-columns:minmax(150px,.8fr) minmax(170px,.9fr) minmax(170px,.9fr) minmax(170px,.9fr)}
+.product-purchase-price-field{grid-column:span 2}
+.price-bundle-field{display:grid;grid-template-columns:minmax(150px,1fr) minmax(220px,1.25fr);gap:10px;align-items:stretch}
+.price-basis-control{display:grid;grid-template-columns:auto minmax(72px,100px) auto;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel-alt);min-height:44px}
+.price-basis-control>span{font-size:12px;color:var(--muted);white-space:nowrap}
+.price-basis-control input{height:34px!important;min-height:34px!important;padding:4px 8px;text-align:right;background:var(--panel)}
+.price-basis-control b{font-size:13px;color:var(--text-strong);white-space:nowrap}
+.product-editor .product-stock-summary{margin-top:2px}
+@media(max-width:900px){.product-purchase-price-field{grid-column:auto}.price-bundle-field{grid-template-columns:1fr}.order-editor .order-reference-field{grid-column:auto}}
+
+/* Interne Wareneingangsbelege: bewusst ohne klassischen Briefkopf/Fuß. */
+.internal-document-paper{display:flex;flex-direction:column;gap:0;padding:52px 58px;min-height:1123px;background:#fff;color:#111827}
+.internal-document-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:22px;border-bottom:3px solid #1f2937}
+.internal-document-head>div:first-child{display:grid;gap:5px}
+.internal-document-head .preview-logo{max-width:180px;max-height:72px}
+.internal-document-kicker{text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:800;color:#667085}
+.internal-document-head .preview-doc-title{margin:0;font-size:24px;text-transform:none;letter-spacing:0;color:#111827}
+.internal-document-status{display:inline-flex;width:max-content;padding:4px 9px;border-radius:999px;background:#eef2f6;color:#344054;font-size:11px;font-weight:800}
+.internal-document-summary{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+.internal-document-summary>section{display:grid;align-content:start;gap:4px;padding:16px 18px;border:1px solid #d0d5dd;border-radius:10px;background:#f8fafc}
+.internal-document-summary h3,.internal-correction-history h3{margin:0 0 7px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#667085}
+.internal-document-summary b{font-size:15px;color:#111827}.internal-document-summary span{font-size:12px;color:#475467}
+.internal-document-summary .preview-info-block{justify-items:start;text-align:left;gap:8px;margin:0}
+.internal-document-summary .preview-info-facts>div{justify-content:space-between}
+.internal-linked-order{display:grid;gap:2px;margin-top:8px;padding-top:8px;border-top:1px solid #d0d5dd}
+.internal-document-note{display:grid;gap:5px;margin-top:20px;padding:14px 16px;border-left:4px solid #667085;background:#f8fafc;font-size:12px}
+.internal-correction-history{display:grid;gap:9px;margin-top:24px;padding:16px 18px;border:1px solid #d0d5dd;border-radius:10px;background:#f8fafc}
+.internal-correction-history>div{display:grid;grid-template-columns:100px 1fr;gap:3px 14px;padding-top:8px;border-top:1px solid #e4e7ec}
+.internal-correction-history>div:first-of-type{border-top:0;padding-top:0}
+.internal-correction-history small{grid-column:2;color:#667085}
+@media(max-width:760px){.internal-document-summary{grid-template-columns:1fr}.internal-document-paper{padding:28px}}
+
+/* Wareneingangshistorie und Korrekturdialog. */
+.purchase-receipt-entry{display:grid;grid-template-columns:1fr;gap:9px;padding:14px 16px;background:var(--panel-alt);border-color:var(--line)}
+.purchase-receipt-entry.corrected{box-shadow:inset 3px 0 0 var(--warning,#d97706)}
+.purchase-receipt-main{display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:14px;align-items:center}
+.purchase-receipt-main>div:first-child{display:grid;gap:2px}.purchase-receipt-main>div:first-child span{color:var(--muted);font-size:12px}
+.purchase-receipt-badges,.purchase-receipt-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.purchase-receipt-actions{justify-content:flex-end}
+.purchase-correction-log{display:grid;gap:4px;padding:9px 11px;border-radius:7px;background:var(--panel);color:var(--muted);font-size:12px}
+.purchase-correction-head,.purchase-correction-row{display:grid;grid-template-columns:minmax(260px,2fr) minmax(130px,.75fr) minmax(130px,.75fr) minmax(140px,.8fr);gap:12px;align-items:center}
+.purchase-correction-head{padding:0 10px;color:var(--muted);font-size:12px;font-weight:800}
+.purchase-correction-row{margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel-alt)}
+.purchase-correction-row>div{display:grid;gap:2px}.purchase-correction-row>div span{font-size:12px;color:var(--muted)}
+.purchase-correction-row input{text-align:right}
+.compact-paper{min-height:0}
+@media(max-width:800px){.purchase-receipt-main,.purchase-correction-row{grid-template-columns:1fr}.purchase-correction-head{display:none}.purchase-receipt-actions{justify-content:flex-start}}
+
+/* Rahmenvertrag: vererbbare Konditionen im gleichen Layout wie die Belegfelder. */
+.order-contract-terms .grid-4,
+.order-contract-terms .grid-3 {align-items:start;gap:12px 16px}
+.order-contract-terms .grid-4 > label,
+.order-contract-terms .grid-3 > label {min-width:0}
+.order-contract-terms textarea {min-height:92px;resize:vertical}
+.document-header-meta-grid .document-rv-delivery-override {
+  align-self:center;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:6px 0 0;
+  font-size:12px;
+  line-height:1.4;
+}
+.document-header-meta-grid .document-rv-delivery-override input[type="checkbox"] {
+  width:17px;min-width:17px;height:17px;margin:0;
+}
+
+body.is-signin .office-tabstrip{display:none}body.is-signin .office-main{display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;padding:28px 20px}body.is-signin .login-card{margin:0}body.is-signin .office-shell{min-height:100vh}
+
+/* Preserve the A4 canvas in every screen preview, including the 60/40 editor. */
+@media screen{
+ .document-live-preview>.document-pdf-preview-paper,
+ .document-shell.split-view:not(.preview-mode) .document-pdf-preview-paper{
+  width:210mm;max-width:none;min-width:210mm;min-height:297mm;height:auto;
+  padding:14mm 16mm 16mm;display:flex;flex-direction:column;flex-shrink:0;
+  box-sizing:border-box;overflow:visible;
+ }
+ .document-live-preview>.document-pdf-preview-paper>*{flex-shrink:0}
+ .document-live-preview>.document-pdf-preview-paper .preview-footer,
+ .document-live-preview>.document-pdf-preview-paper .preview-footer-columns{margin-top:auto}
+}
+.document-header-meta-grid{align-items:end;row-gap:16px}
+.document-header-meta-grid>label{align-content:start;line-height:1.35}
+.document-header-meta-grid>label.check.document-proforma-field{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:44px;align-self:end;font-size:14px;font-weight:600;margin:0}
+.document-header-meta-grid>label.check.document-proforma-field input[type=checkbox]{width:18px;height:18px;min-height:18px;flex:0 0 18px;margin:0;padding:0}
+.document-recipient-vat-field .field-hint{display:inline;font-size:12px;font-weight:400;margin-left:5px;color:var(--muted)}
+.document-address-toggles{gap:10px 20px;padding:4px 0 2px}
+.document-address-toggles .check{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;min-height:28px}
+.document-address-toggles input[type=checkbox]{width:18px;height:18px;min-height:18px;margin:0;padding:0;flex:0 0 18px}
+.document-header-panel{padding:18px;border-radius:12px}
+
+.editor-column-resizer{position:absolute;right:-6px;top:0;width:10px;z-index:5;cursor:col-resize;touch-action:none;background:transparent;border:0;user-select:none}
+.document-editor-header-grid>.document-header-panel:first-child{position:relative}
+.editor-header-resizer{position:absolute;right:-17px;top:0;width:16px;height:100%;z-index:5;cursor:col-resize;touch-action:none;background:transparent;user-select:none}
+@media screen and (min-width:1181px){@container (min-width:901px){#documentForm[data-header-widths] .document-editor-header-grid{grid-template-columns:var(--editor-header-columns)}}}
+@media screen and (min-width:981px){#documentForm[data-column-widths] .item-row-head,#documentForm[data-column-widths] .item-row:not(.is-discount){grid-template-columns:var(--editor-item-columns)}}
+@media(max-width:980px){.editor-column-resizer{display:none}}
+@media screen and (max-width:1180px){.editor-header-resizer{display:none}}
+@container (max-width:900px){.editor-header-resizer{display:none}}
+@media print{.editor-column-resizer,.editor-header-resizer{display:none!important}}
+
+@media print{.document-pdf-preview-paper{zoom:1!important}}
+/* Explicit A4 sheets reserve the footer on every page, independent of content. */
+.document-pdf-preview-paper.document-paged-preview{
+ display:block!important;width:210mm!important;min-width:210mm!important;max-width:210mm!important;
+ min-height:0!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+.document-a4-page{position:relative;box-sizing:border-box;width:210mm;height:297mm;padding:var(--a4-top,14mm) var(--a4-right,16mm) var(--a4-bottom,16mm) var(--a4-left,16mm);background:#fff;color:inherit;flex:none;margin:0 0 18px;box-shadow:0 1px 5px #0002}
+.document-a4-body{display:flex;flex-direction:column;position:relative;height:calc(297mm - var(--a4-top,14mm) - var(--a4-bottom,16mm) - var(--a4-footer-height,0px) - 6mm);overflow:visible}
+.document-a4-body>*{flex-shrink:0}
+.document-a4-body>.preview-items{width:100%}
+.document-a4-body>.preview-items td:not(.right){overflow-wrap:anywhere}
+.document-a4-page{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.document-a4-page>.document-a4-footer{position:absolute;left:var(--a4-left,16mm);right:var(--a4-right,16mm);bottom:var(--a4-bottom,16mm);margin:0!important;box-sizing:border-box}
+.document-pdf-preview-paper .document-a4-page>.document-a4-footer{width:auto!important}
+.document-pdf-preview-paper.document-paged-preview .preview-footer-columns.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.document-pdf-preview-paper.document-paged-preview .preview-footer-columns.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.document-a4-page:last-child{margin-bottom:0}
+@media print{
+ .document-a4-page{margin:0;box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
+ .document-a4-page:last-child{break-after:auto;page-break-after:auto}
+ body.print-document-preview .document-pdf-preview-paper.document-paged-preview{min-height:0!important;padding:0!important}
+}
+
+/* Keep a wide position grid from forcing the entire split editor underneath the preview. */
+.document-form-surface{grid-template-columns:minmax(0,1fr);container-type:inline-size}
+.document-form-surface>*{min-width:0}
+.document-form-surface .items-editor{overflow-x:auto;padding-bottom:4px}
+@container(max-width:900px){
+ .document-editor-header-grid{grid-template-columns:minmax(0,1fr)}
+ .document-address-row{grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr)}
+ .document-header-meta-grid{gap:16px 20px}
+}
+
+/* Finanzübersicht: Hauptwert, Rechenweg und ergänzende Werte */
+.finance-overview{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
+.finance-overview .card{padding:24px;min-width:0}
+.finance-overview h3{font-size:17px;margin:7px 0 10px;color:var(--text)}
+.finance-kicker{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.finance-primary-value{font-size:clamp(30px,3vw,43px);font-weight:750;line-height:1.12;overflow-wrap:anywhere}
+.finance-primary p{font-size:13px;margin:8px 0 22px}
+.finance-primary-secondary{border-top:1px solid var(--line);padding-top:15px;display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:baseline}
+.finance-primary-secondary strong{font-size:22px}
+.finance-primary-secondary small{grid-column:1/-1;color:var(--muted)}
+.finance-equation{display:grid;gap:0;margin-top:20px}
+.finance-equation>div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;align-items:baseline}
+.finance-equation>div span{color:var(--muted)}
+.finance-equation strong{font-size:18px;white-space:nowrap}
+.finance-equation .finance-equation-total{border-top:1px solid var(--line);margin-top:4px;padding-top:16px}
+.finance-equation-total span,.finance-equation-total strong{color:var(--text)!important;font-weight:700}
+.finance-equation-total strong{font-size:25px}
+.finance-additional{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:20px;padding:3px 2px 0}
+.finance-additional>div{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:13px}
+.finance-additional strong{font-size:15px}
+.finance-additional small{color:var(--muted)}
+@media(max-width:900px){.finance-overview{grid-template-columns:1fr}}
+@media(max-width:560px){.finance-equation>div{flex-wrap:wrap;gap:2px}.finance-equation strong{width:100%}}
+
+/* User-selected UI scale affects the app, while print/PDF keeps A4 geometry. */
+html[data-ui-scale="compact"]{zoom:.9}
+@media print{html[data-ui-scale="compact"]{zoom:1!important}}
+/* Position columns always share the available editor width. */
+.document-form-surface .items-editor{min-width:0;max-width:100%;overflow-x:hidden}
+#documentForm .item-row-head,#documentForm .item-row{min-width:0;max-width:100%}
+#documentForm .item-row>* ,#documentForm .item-row-head>*{min-width:0;max-width:100%}
+#documentForm .item-row input,#documentForm .item-row select,#documentForm .item-row textarea{min-width:0;max-width:100%;width:100%}
+.address-mini-preview{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px}
+.address-mini-preview summary{cursor:pointer;color:var(--accent);font-weight:600}
+.address-mini-preview p{font-size:12px;margin:8px 0}
+.address-mini-paper{display:inline-block;min-width:220px;max-width:100%;padding:12px 16px;background:#fff;color:#1f2933;border:1px solid #d8dee6;border-radius:6px;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+
+.address-break-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}.address-break-actions .button{font-size:12px;padding:6px 9px}
+
+/* Wider recipient address: up to the center of the A4 content area. */
+.document-pdf-preview-paper .preview-window-zone{grid-template-columns:minmax(0,85mm) minmax(0,1fr);column-gap:8mm}
+.document-pdf-preview-paper .preview-window-zone .preview-address,
+.document-pdf-preview-paper .preview-window-zone .preview-buyer-address{width:100%;max-width:85mm;min-width:0}
+.document-pdf-preview-paper .preview-window-left .preview-delivery-address{width:100%;max-width:85mm;min-width:0}
+.document-pdf-preview-paper .preview-window-left{min-width:0;width:100%;justify-items:stretch}
+.document-pdf-preview-paper .preview-window-zone .preview-address b,
+.document-pdf-preview-paper .preview-window-left .preview-delivery-address b{overflow-wrap:normal;word-break:normal}
+/* Editor panels share one row height without stretching their fields. */
+#documentForm .document-editor-header-grid{align-items:stretch}
+#documentForm .document-editor-header-grid>.document-header-panel{align-content:start;height:100%}
+
+body.print-document-preview .document-pdf-preview-paper .preview-window-zone{
+  grid-template-columns:minmax(0,85mm) minmax(0,1fr);
+  align-items:start;
+}
+body.print-document-preview .document-pdf-preview-paper .preview-info-block{
+  grid-column:2;
+  grid-row:1;
+  justify-self:end;
+  text-align:right;
+}
+
+/* On A4 the recipient and information blocks must remain side by side. */
+@media print{
+ body.print-document-preview .document-pdf-preview-paper.document-custom-design,
+ body.print-document-preview .document-custom-design :is(.preview-sender,.preview-items th,.preview-items td,.preview-footer,.preview-footer-columns,.preview-footer-columns h4){color:var(--beleg-ink,#20252e)!important}
+ body.print-document-preview .document-custom-design .preview-doc-title{color:var(--beleg-accent,#20252e)!important}
+}
+.linked-document-export {
+  width:min(820px,calc(100% - 32px));
+  max-height:calc(100% - 32px);
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel);
+  color:var(--text);
+}
+.linked-document-export::backdrop{background:rgba(0,0,0,.45)}
+.linked-document-export header,
+.linked-document-export footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.linked-document-export header h2{margin:0}
+.linked-document-export footer{justify-content:flex-end;flex-wrap:wrap}
+.linked-document-export .table-wrap{max-height:45vh;margin-top:12px}
+.linked-document-export table{width:100%}
+.linked-document-export th:first-child,
+.linked-document-export td:first-child{width:38px}
+.linked-document-export tr[hidden]{display:none}
+.document-export-capture-frame{position:fixed;top:0;left:-2000px;width:1400px;height:900px;border:0;pointer-events:none}
+
+/* Schema-51 editor parity: AB and framework rows keep price and VAT aligned. */
+.item-row.nonfinancial.confirmation-prices,
+.item-row-head.nonfinancial.confirmation-prices{
+  grid-template-columns:minmax(130px,1fr) minmax(180px,2fr) 82px minmax(115px,1fr) 82px 44px;
+}
+.order-item-head,
+.order-editor .order-item-row{
+  grid-template-columns:minmax(130px,1fr) minmax(170px,1.5fr) 66px 72px 72px 78px minmax(110px,.9fr) 82px 44px;
+}
+.order-item-head.contract-item-head,
+.order-editor .order-item-row.contract-item-row{
+  grid-template-columns:minmax(130px,1fr) minmax(170px,1.5fr) 66px 72px 72px 112px 88px 78px minmax(110px,.9fr) 82px 44px;
+}
+@media(max-width:1050px) and (min-width:761px){
+  .order-editor .order-item-row{
+    grid-template-columns:minmax(140px,1fr) minmax(170px,1.2fr) 76px 76px 76px 90px minmax(105px,.8fr) 76px 44px;
+  }
+  .order-editor .order-item-row.contract-item-row{
+    grid-template-columns:minmax(140px,1fr) minmax(170px,1.2fr) 76px 76px 76px 100px 86px 90px minmax(105px,.8fr) 76px 44px;
+  }
+}
+@media(max-width:760px){
+  .item-row.nonfinancial.confirmation-prices,
+  .order-editor .order-item-row,
+  .order-editor .order-item-row.contract-item-row{grid-template-columns:1fr;}
+}

@@ -1,0 +1,8 @@
+{
+  "version": "2026.11.16-editable-vat-1",
+  "source": "MeliBill_Gesamtchronik_2026-11-16.md",
+  "schema": 51,
+  "integrated_into": "InvoicePy",
+  "message": "Adresskette, Editor-Parität und bearbeitbare Mehrwertsteuer je Position in Auftragsbestätigung und Rahmenvertrag integriert.",
+  "updated_at": "2026-11-18"
+}

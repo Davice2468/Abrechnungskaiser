@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="headline">
+  <div><p class="eyebrow">Datenbank</p><h1>{{ db.name }}</h1><p>{{ db.id }}</p></div>
+  <a class="button" href="{{ url_for('dashboard') }}">Zurück</a>
+</section>
+
+<section class="grid stats">
+  <article class="stat"><span>Unternehmen</span><strong>{{ stats.companies }}</strong></article>
+  <article class="stat"><span>Produkte</span><strong>{{ stats.products }}</strong></article>
+  <article class="stat"><span>Belege</span><strong>{{ stats.documents }}</strong></article>
+  <article class="stat"><span>Benutzer</span><strong>{{ stats.users }}</strong></article>
+  <article class="stat"><span>Dateigröße</span><strong>{{ stats.size|filesize }}</strong></article>
+  <article class="stat"><span>Schema</span><strong>v{{ stats.schema_version }}</strong></article>
+  <article class="stat"><span>Integrität</span><strong>{{ stats.integrity }}</strong></article>
+  <article class="stat"><span>Letztes Backup</span><strong>{{ stats.last_backup or '—' }}</strong></article>
+</section>
+
+<section class="panel full">
+  <h2>Backup</h2>
+  <p>Backups werden als konsistente SQLite-Kopie auf dem Server erstellt und können heruntergeladen werden.</p>
+  <div class="actions">
+    <form method="post" action="{{ url_for('database_backup', db_id=db.id) }}"><button class="primary">Backup erstellen</button></form>
+  </div>
+  {% if backups %}
+  <table>
+    <thead><tr><th>Datei</th><th>Aktionen</th></tr></thead>
+    <tbody>
+    {% for backup in backups %}
+      <tr>
+        <td>{{ backup.name }}</td>
+        <td class="actions">
+          <a class="button" href="{{ url_for('database_backup_download', db_id=db.id, filename=backup.name) }}">Herunterladen</a>
+          {% if not db.is_main %}
+          <form method="post" action="{{ url_for('database_restore', db_id=db.id) }}" onsubmit="return confirm('Datenbank wirklich auf diesen Sicherungsstand zurücksetzen? Der aktuelle Stand wird vorher zusätzlich gesichert.')">
+            <input type="hidden" name="backup" value="{{ backup.name }}">
+            <button class="button">Wiederherstellen</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>Noch keine Backups vorhanden.</p>{% endif %}
+  {% if db.is_main %}<p><strong>Hinweis:</strong> Die Hauptdatenbank kann gesichert und heruntergeladen, aber nicht über die Weboberfläche wiederhergestellt werden.</p>{% endif %}
+</section>
+
+<section class="panel full">
+  <h2>Verwaltungsregeln</h2>
+  {% if db.is_main %}
+    <p>Diese Hauptdatenbank ist geschützt. Sie kann nicht gelöscht, zurückgesetzt oder mit Testdaten versehen werden.</p>
+  {% else %}
+    <p>Diese Datenbank kann für Entwicklung, Tests oder weitere Mandanten verwendet werden.</p>
+    <div class="actions">
+      <form method="post" action="{{ url_for('database_test_data', db_id=db.id) }}" onsubmit="return confirm('Vorhandene Geschäftsdaten in dieser Testdatenbank durch frische Testdaten ersetzen?')"><button class="primary">Testdaten neu erzeugen</button></form>
+      <form method="post" action="{{ url_for('database_delete', db_id=db.id) }}" onsubmit="return confirm('Datenbank wirklich dauerhaft löschen?')"><button class="button danger">Datenbank löschen</button></form>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

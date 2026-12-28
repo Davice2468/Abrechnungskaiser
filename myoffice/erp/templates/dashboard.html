@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Datenbanken - MeliCon ERP Server{% endblock %}
+{% block content %}
+<section class="headline">
+  <div>
+    <p class="eyebrow">Datenbankverwaltung</p>
+    <h1>ERP-Datenbanken</h1>
+    <p>Verwalte die SQLite-Datenbanken dieses Servers. Die Hauptdatenbank ist vor Verwaltungsoperationen geschützt.</p>
+  </div>
+  <button class="primary" onclick="document.getElementById('new-db').showModal()">+ Datenbank hinzufügen</button>
+</section>
+
+<div class="notice protected"><strong>Hauptdatenbank geschützt</strong><span>Sie kann hier weder gelöscht, zurückgesetzt noch mit Testdaten befüllt werden.</span></div>
+
+<section class="grid">
+{% for item in databases %}
+  <article class="db-card {{ 'main' if item.info.is_main else '' }}">
+    <div class="db-card-head">
+      <div class="db-icon">DB</div>
+      <div class="grow">
+        <div class="title-row"><h2>{{ item.info.name }}</h2>{% if item.info.is_main %}<span class="badge">MAIN</span>{% else %}<span class="badge secondary">TEST / ZUSATZ</span>{% endif %}</div>
+        <code>{{ item.info.id }}</code>
+      </div>
+      <span class="health">bereit</span>
+    </div>
+    <div class="stats">
+      <div><strong>{{ item.stats.companies }}</strong><span>Unternehmen</span></div>
+      <div><strong>{{ item.stats.products }}</strong><span>Produkte</span></div>
+      <div><strong>{{ item.stats.documents }}</strong><span>Belege</span></div>
+      <div><strong>{{ item.stats.size|filesize }}</strong><span>Dateigröße</span></div>
+    </div>
+    <div class="actions">
+      <a class="button" href="{{ url_for('database_detail', db_id=item.info.id) }}">Details</a>
+      {% if not item.info.is_main %}
+        <form method="post" action="{{ url_for('database_test_data', db_id=item.info.id) }}"><button class="button">Testdaten erzeugen</button></form>
+        <form method="post" action="{{ url_for('database_delete', db_id=item.info.id) }}" onsubmit="return confirm('Datenbank wirklich dauerhaft löschen?')"><button class="button danger">Löschen</button></form>
+      {% else %}
+        <button class="button" disabled>Testdaten gesperrt</button><button class="button" disabled>Löschen gesperrt</button>
+      {% endif %}
+    </div>
+  </article>
+{% endfor %}
+</section>
+
+<dialog id="new-db">
+  <form method="post" action="{{ url_for('database_add') }}" class="dialog-card">
+    <div><p class="eyebrow">Neue Datenbank</p><h2>Datenbank anlegen</h2><p>Es wird eine neue SQLite-Datei mit dem aktuellen ERP-Grundschema angelegt.</p></div>
+    <label>Name<input name="name" placeholder="z. B. Testdatenbank Vertrieb" autofocus required></label>
+    <div class="dialog-actions"><button type="button" class="button" onclick="this.closest('dialog').close()">Abbrechen</button><button class="primary" type="submit">Anlegen</button></div>
+  </form>
+</dialog>
+{% endblock %}
