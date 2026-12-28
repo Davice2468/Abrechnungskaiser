@@ -215,6 +215,9 @@ def create_app(data=None, mode=None, program='erp'):
 def main(program='erp'):
     if program!='erp':raise ValueError('Dieser Programmstart ist ausschließlich für die Warenwirtschaft.')
     import webview
+    if sys.platform == 'win32':
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('Davice2468.Abrechnungskaiser')
     if len(sys.argv)>2 and sys.argv[1]=='--restart-helper':
         from .restart import wait_process
         import subprocess
@@ -360,7 +363,7 @@ def main(program='erp'):
             except Exception:logging.exception('Automatische Gesamtsicherung fehlgeschlagen')
     threading.Thread(target=automatic_backups,daemon=True).start()
 
-    try:webview.start(gui='edgechromium',private_mode=False,storage_path=str(data/'webview-erp'),icon=str(WEB/'myoffice.ico'))
+    try:webview.start(gui='edgechromium',private_mode=False,storage_path=str(data/'webview-erp'),icon=str(ROOT / 'myoffice' / 'erp' / 'static' / 'favicon.ico'))
     finally:stop_backups.set();server.close();instance.close()
 
 

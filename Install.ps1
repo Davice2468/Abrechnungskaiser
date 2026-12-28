@@ -18,5 +18,6 @@ $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut($link)
 $shortcut.TargetPath = $exe
 $shortcut.WorkingDirectory = $stage
+$shortcut.IconLocation = "$exe,0"
 $shortcut.Save()
 if ($Launch) { Start-Process -FilePath $exe -WorkingDirectory $stage }

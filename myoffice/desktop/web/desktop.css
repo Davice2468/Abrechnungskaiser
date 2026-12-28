@@ -31,11 +31,11 @@ html[data-desktop-mode=local] :is(#logoutBtn,[data-settings-section=users],[data
 /* Keep the source tab/ribbon arrangement within the native window. */
 html,body{height:100%;overflow:hidden}
 .office-shell{height:100vh;min-height:0;overflow:hidden}
-.office-tabstrip{display:grid;grid-template-columns:minmax(100px,150px) minmax(0,1fr) auto;min-height:36px;height:36px;overflow:hidden;flex:none}
+.office-tabstrip{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;min-height:36px;height:36px;overflow:hidden;flex:none}
 .tabstrip-side{min-width:0;max-width:none}
 .tabstrip-brand{padding:0 10px;gap:6px;overflow:hidden;white-space:nowrap}
 .tabstrip-brand .brand-mark{display:flex;align-items:center;background:none}.tabstrip-brand .brand-mark img{width:26px;height:26px}
-.tabstrip-brand .brand-title{font-size:13px;text-overflow:ellipsis;overflow:hidden}
+.tabstrip-brand .brand-title{font-size:13px;white-space:nowrap}
 .tabstrip-account{padding:0 8px;gap:6px}
 .tabstrip-account .session-info{display:none}
 #nav{min-width:0;overflow-x:auto;overflow-y:hidden;justify-content:safe center;scrollbar-width:none}
